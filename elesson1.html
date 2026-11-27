@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 | Unit 6 - Grammar Lessons</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --dark: #19152f;
+            --purple: #7656d6;
+            --violet: #a78bfa;
+            --pink: #f3a6c8;
+            --lavender: #eee8ff;
+            --cream: #fffaff;
+            --text: #38304f;
+            --muted: #887d9e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 15px;
+            background: radial-gradient(circle at 10% 15%, #c084fc55, transparent 25%), radial-gradient(circle at 90% 80%, #f9a8d455, transparent 25%), linear-gradient(135deg, #19152f, #35235e, #20204a);
+            background-size: 200% 200%;
+            animation: backgroundMove 12s ease infinite;
+            overflow-x: hidden;
+        }
+        
+        @keyframes backgroundMove {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        /* BACKGROUND DECORATIONS */
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: .4;
+            pointer-events: none;
+            z-index: -1;
+            animation: orbFloat 9s ease-in-out infinite alternate;
+        }
+        
+        .orb.one {
+            background: #b58aff;
+            top: 10%;
+            left: -70px;
+        }
+        
+        .orb.two {
+            background: #ff9fc9;
+            bottom: 5%;
+            right: -70px;
+        }
+        
+        @keyframes orbFloat {
+            from {
+                transform: translateY(-20px) scale(1);
+            }
+            to {
+                transform: translateY(50px) scale(1.25);
+            }
+        }
+        /* MAIN PAGE */
+        
+        .book-page {
+            max-width: 1050px;
+            margin: auto;
+            background: var(--cream);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 80px #0006;
+            animation: pageOpen 1s ease;
+        }
+        
+        @keyframes pageOpen {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* HEADER */
+        
+        .unit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+        
+        .grade {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #9689a8;
+            margin-bottom: 7px;
+        }
+        
+        .unit {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+            padding: 12px 27px;
+            border-radius: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px #7656d640;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes badgeFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        .subject {
+            color: #7656d6;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 14px;
+        }
+        /* TITLE */
+        
+        .lesson-title {
+            background: linear-gradient(110deg, #e9ddff, #f8e5f3, #ffe8ee);
+            border-left: 7px solid #9670e8;
+            padding: 24px;
+            border-radius: 14px;
+            font-size: 25px;
+            font-weight: 800;
+            color: #49336e;
+            animation: titleReveal .8s both;
+        }
+        
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .subtitle {
+            margin: 13px 0 30px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        /* SECTION HEADINGS */
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 12px;
+            color: #6845b5;
+            font-size: 21px;
+            font-weight: 800;
+        }
+        
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: #eee6ff;
+            border-radius: 13px;
+            font-size: 22px;
+            box-shadow: 0 5px 12px #7656d61c;
+        }
+        
+        .instruction {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #81758f;
+            margin-bottom: 17px;
+        }
+        /* LESSON CARDS */
+        
+        .lesson-card {
+            background: white;
+            border: 2px solid #ece5f5;
+            border-radius: 17px;
+            padding: 23px;
+            margin: 16px 0;
+            box-shadow: 0 5px 15px #49336e0a;
+            transition: .35s;
+            animation: cardReveal .7s both;
+        }
+        
+        .lesson-card:hover {
+            transform: translateY(-6px);
+            border-color: #a78bfa;
+            box-shadow: 0 13px 25px #7656d625;
+        }
+        
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .lesson-card h3 {
+            color: #6845b5;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+        
+        .lesson-card p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #655b73;
+        }
+        
+        .example {
+            background: linear-gradient(120deg, #f1ebff, #fff0f6);
+            border-left: 4px solid #a78bfa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 13px;
+            font-size: 13px;
+            line-height: 2;
+            color: #554966;
+        }
+        
+        .example b {
+            color: #7656d6;
+        }
+        /* GRAMMAR STRUCTURE */
+        
+        .structure {
+            background: #30234e;
+            color: white;
+            padding: 20px;
+            border-radius: 13px;
+            margin-top: 15px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: .5px;
+        }
+        /* IMPORTANT NOTES */
+        
+        .note {
+            background: linear-gradient(120deg, #f3efff, #fff0f6);
+            border-left: 5px solid #a78bfa;
+            border-radius: 13px;
+            padding: 20px;
+            margin: 15px 0;
+            line-height: 1.9;
+            font-size: 13px;
+            color: #655b73;
+        }
+        
+        .note h3 {
+            color: #6845b5;
+            margin-bottom: 8px;
+        }
+        
+        .remember {
+            background: #f0eaff;
+            border: 1px solid #e3d6ff;
+            border-radius: 15px;
+            padding: 22px;
+            margin-top: 25px;
+            line-height: 1.9;
+            font-size: 13px;
+        }
+        
+        .remember h3 {
+            color: #6845b5;
+            margin-bottom: 8px;
+        }
+        /* NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #e9e0ef;
+            margin-top: 35px;
+            padding-top: 23px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .navigation button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            color: white;
+            transition: .25s;
+        }
+        
+        .navigation button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.06);
+            box-shadow: 0 8px 17px #0002;
+        }
+        
+        .back-btn {
+            background: #82758e;
+        }
+        
+        .home-btn {
+            background: #9670d8;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            color: #a095ad;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #aa9db7;
+        }
+        /* MOBILE */
+        
+        @media(max-width:700px) {
+            body {
+                padding: 12px 8px;
+            }
+            .book-page {
+                padding: 19px;
+                border-radius: 17px;
+            }
+            .lesson-title {
+                font-size: 20px;
+                padding: 18px;
+            }
+            .unit {
+                font-size: 19px;
+            }
+            .lesson-card {
+                padding: 17px;
+            }
+            .navigation {
+                flex-wrap: wrap;
+            }
+            .page-number {
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <div class="book-page">
+
+        <!-- HEADER -->
+
+        <header class="unit-header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+
+            <div class="subject">ENGLISH ✦</div>
+        </header>
+
+        <!-- TITLE -->
+
+        <div class="lesson-title">
+            Grammar Lessons
+        </div>
+
+        <div class="subtitle">
+            🌸 Learn grammar • Understand sentence structures • Improve your English
+        </div>
+
+        <!-- PART 1 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">📚</span> Part 1 – Grammar Rules
+        </h2>
+
+        <p class="instruction">
+            Learn these grammar rules and study the examples carefully.
+        </p>
+
+        <div class="lesson-card">
+            <h3>1. Present Simple Tense</h3>
+
+            <p>
+                We use the present simple to talk about facts, habits and things that happen regularly.
+            </p>
+
+            <div class="structure">
+                Subject + Base Verb (+ s/es)
+            </div>
+
+            <div class="example">
+                <b>Examples:</b><br> • Trees produce oxygen.<br> • We recycle plastic bottles.<br> • Water is important for life.<br> • She plants flowers every morning.
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h3>2. Modal Verb – Should</h3>
+
+            <p>
+                We use <b>should</b> to give advice or say what is a good idea. We use the base form of the verb after should.
+            </p>
+
+            <div class="structure">
+                Subject + Should + Base Verb
+            </div>
+
+            <div class="example">
+                <b>Examples:</b><br> • We should plant more trees.<br> • People should save water.<br> • You should recycle plastic bottles.<br> • We should not throw rubbish everywhere.
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h3>3. Imperative Sentences</h3>
+
+            <p>
+                We use imperative sentences to give instructions, advice or commands. The sentence usually begins with the base form of a verb.
+            </p>
+
+            <div class="example">
+                <b>Examples:</b><br> • Turn off the lights.<br> • Recycle paper and plastic.<br> • Save water.<br> • Don't waste electricity.
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h3>4. Because – Giving Reasons</h3>
+
+            <p>
+                We use <b>because</b> to explain why something happens or to give a reason for an action.
+            </p>
+
+            <div class="structure">
+                Main Clause + Because + Reason
+            </div>
+
+            <div class="example">
+                <b>Examples:</b><br> • We should plant trees because they give us oxygen.<br> • We should save water because it is important for life.<br> • People recycle because it helps reduce waste.
+            </div>
+        </div>
+
+        <!-- PART 2 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">✏️</span> Part 2 – Sentence Building
+        </h2>
+
+        <p class="instruction">
+            Learn how English sentences are formed and how to add more information.
+        </p>
+
+        <div class="lesson-card">
+            <h3>1. How to Build a Sentence</h3>
+
+            <p>
+                A basic English sentence often follows this pattern: a subject, a verb and an object.
+            </p>
+
+            <div class="structure">
+                Subject + Verb + Object
+            </div>
+
+            <div class="example">
+                <b>Examples:</b><br><br> We + protect + the environment.<br> People + recycle + plastic bottles.<br> Trees + provide + oxygen.
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h3>2. Build Longer Sentences</h3>
+
+            <p>
+                You can make a simple sentence longer by adding information about place, time or reason.
+            </p>
+
+            <div class="example">
+                <b>Example 1 – Simple Sentence:</b><br> We plant trees.<br><br>
+
+                <b>Example 2 – Adding Place:</b><br> We plant trees in our community.<br><br>
+
+                <b>Example 3 – Adding a Reason:</b><br> We plant trees because they give us oxygen.
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <h3>3. Using Joining Words</h3>
+
+            <p>
+                Joining words connect words, phrases or sentences. They help us express our ideas clearly.
+            </p>
+
+            <div class="example">
+                <b>Because:</b> Gives a reason.<br> We plant trees because they provide oxygen.<br><br>
+
+                <b>And:</b> Adds information.<br> We recycle paper and plastic.<br><br>
+
+                <b>But:</b> Shows a contrast.<br> The river is beautiful, but it is polluted.
+            </div>
+        </div>
+
+        <!-- PART 3 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">📖</span> Part 3 – Important Grammar Notes
+        </h2>
+
+        <div class="note">
+            <h3>Present Simple – Remember</h3>
+            <p>
+                Use the base verb with I, you, we and they. Add -s or -es to the verb with he, she and it.
+            </p>
+
+            <div class="example">
+                • We protect the environment.<br> • They recycle bottles.<br> • She saves water.<br> • He plants trees.
+            </div>
+        </div>
+
+        <div class="note">
+            <h3>Should – Remember</h3>
+            <p>
+                Always use the base form of the verb after should. Do not add -s, -ed or -ing to the verb after should.
+            </p>
+
+            <div class="example">
+                ✓ We should protect nature.<br> ✓ She should save water.<br> ✗ She should saves water.
+            </div>
+        </div>
+
+        <div class="note">
+            <h3>Imperative Sentences – Remember</h3>
+            <p>
+                Imperative sentences usually begin with a verb. To make a negative instruction, use "Don't" before the verb.
+            </p>
+
+            <div class="example">
+                • Keep the environment clean.<br> • Plant more trees.<br> • Don't throw rubbish on the ground.
+            </div>
+        </div>
+
+        <div class="note">
+            <h3>Because – Remember</h3>
+            <p>
+                Use because before the reason. It explains why something happens.
+            </p>
+
+            <div class="example">
+                • We save electricity because it is important.<br> • We protect animals because they are part of nature.
+            </div>
+        </div>
+
+        <!-- REMEMBER -->
+
+        <div class="remember">
+            <h3>Remember!</h3>
+            <p>
+                Grammar helps us communicate clearly. Learn the rules, understand the examples and use them when writing sentences about the environment.
+            </p>
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="elesson.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <a href="homepage.html">
+                <button class="home-btn">⌂ Home</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • GRAMMAR LESSONS</span>
+
+            <a href="elesson2.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            KEEP LEARNING • KEEP EXPLORING
+        </div>
+
+    </div>
+
+</body>
+
+</html>

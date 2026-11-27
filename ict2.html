@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 2 - Our Friendly Environment</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --dark: #211b3b;
+            --purple: #7654c8;
+            --violet: #a78bfa;
+            --pink: #ed8bbd;
+            --lavender: #eee8ff;
+            --cream: #fffaff;
+            --text: #403653;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #17152f, #30245a, #512c68);
+            background-size: 200% 200%;
+            animation: bgMove 12s ease infinite;
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            padding: 30px 15px;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        @keyframes bgMove {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        /* BACKGROUND LIGHTS */
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .35;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+        
+        .one {
+            background: #b58aff;
+            top: 5%;
+            left: -80px;
+        }
+        
+        .two {
+            background: #ff91c8;
+            bottom: 5%;
+            right: -80px;
+        }
+        
+        @keyframes float {
+            from {
+                transform: translateY(-20px);
+            }
+            to {
+                transform: translateY(55px) scale(1.2);
+            }
+        }
+        /* MAIN PAGE */
+        
+        .page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px;
+            background: var(--cream);
+            border-radius: 23px;
+            box-shadow: 0 25px 80px #0006;
+            animation: open .9s ease both;
+        }
+        
+        @keyframes open {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* HEADER */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            color: #9185a8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
+        .unit {
+            display: inline-block;
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 8px 20px #7654c840;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes badgeFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        .subject {
+            color: #8c63ca;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        /* LESSON TITLE */
+        
+        .lesson {
+            background: linear-gradient(110deg, #eee5ff, #f8e8f5, #f1eaff);
+            border-left: 7px solid var(--violet);
+            padding: 20px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 23px;
+            color: #39265e;
+        }
+        
+        .subtitle {
+            color: #988da6;
+            font-size: 13px;
+            margin: 13px 0 30px;
+        }
+        
+        h2 {
+            color: #8c63ca;
+            font-size: 21px;
+            margin-bottom: 18px;
+        }
+        /* EXERCISES */
+        
+        .exercise {
+            margin-bottom: 32px;
+            animation: sectionEnter .8s ease both;
+        }
+        
+        @keyframes sectionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #554078;
+            font-size: 15px;
+        }
+        
+        .number {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 9px;
+            flex-shrink: 0;
+        }
+        /* QUESTIONS */
+        
+        .questions {
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #f2eaff, #fff0f7);
+            border: 1px solid #e8d9f3;
+            border-radius: 14px;
+            font-size: 13px;
+        }
+        
+        .questions li {
+            margin: 12px 0;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 90px;
+            padding: 13px;
+            border: 2px solid #dfd2ec;
+            border-radius: 11px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 13px;
+            margin-top: 10px;
+            outline: none;
+            transition: .3s;
+        }
+        
+        textarea:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 4px #a78bfa20;
+        }
+        /* CHOICES */
+        
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f2eaff, #fff0f7);
+            border-radius: 15px;
+        }
+        
+        .choice {
+            background: white;
+            border: 1px solid #e5dcef;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        .choice:hover {
+            transform: translateY(-5px);
+            border-color: var(--violet);
+            box-shadow: 0 8px 18px #7654c820;
+        }
+        
+        .choice:has(input:checked) {
+            background: #eee5ff;
+            border: 2px solid var(--violet);
+        }
+        
+        .choice input {
+            accent-color: #7654c8;
+            margin-right: 5px;
+        }
+        /* READING */
+        
+        .reading {
+            background: linear-gradient(135deg, #f6f0ff, #fff1f8);
+            border: 1px solid #e8d9f3;
+            border-radius: 15px;
+            padding: 23px;
+            font-size: 13px;
+            line-height: 2.5;
+            color: #594b67;
+            box-shadow: 0 6px 20px #39265e0a;
+        }
+        
+        .subheading {
+            display: block;
+            margin: 15px 0 10px;
+            color: #8c63ca;
+            font-weight: 800;
+        }
+        
+        .reading-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin: 12px 0 25px;
+        }
+        
+        .passage {
+            flex: 1;
+            margin: 0;
+            font-size: 13px;
+            text-align: justify;
+            line-height: 2.2;
+        }
+        
+        .side-column {
+            width: 150px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        
+        .picture {
+            width: 150px;
+            min-height: 135px;
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 14px;
+            background: linear-gradient(145deg, #e9ddff, #d6c7f5);
+            overflow: hidden;
+            transition: .3s;
+        }
+        
+        .side-column .picture {
+            width: 100%;
+        }
+        
+        .picture img {
+            width: 100%;
+            height: 100%;
+            min-height: 135px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .picture:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+        
+        .city {
+            background: linear-gradient(145deg, #f8dff0, #e7d8f5);
+        }
+        
+        .fish {
+            background: linear-gradient(145deg, #e3e2ff, #c9d8f5);
+        }
+        /* DROPDOWN */
+        
+        .sub-select {
+            width: 100%;
+            max-width: 400px;
+            padding: 12px;
+            border: 2px solid #dfd2ec;
+            border-radius: 9px;
+            background: white;
+            font-family: inherit;
+            font-size: 12px;
+            margin-top: 7px;
+            outline: none;
+            transition: .3s;
+            color: #594b67;
+        }
+        
+        .sub-select:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 3px #a78bfa20;
+        }
+        
+        .correct {
+            border: 2px solid #39a878 !important;
+            background: #e5f8ef !important;
+        }
+        
+        .wrong {
+            border: 2px solid #df627c !important;
+            background: #ffebf0 !important;
+        }
+        /* BUTTONS */
+        
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 16px #0002;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #eee8f3;
+            color: #594b67;
+        }
+        /* SCORE PANEL */
+        
+        .score-panel {
+            background: linear-gradient(120deg, #292044, #594080);
+            padding: 18px;
+            border-radius: 14px;
+            color: white;
+            margin-top: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-panel::after {
+            content: "★";
+            position: absolute;
+            right: 15px;
+            top: -22px;
+            font-size: 85px;
+            color: #ffffff12;
+        }
+        
+        .score-label {
+            font-size: 11px;
+            color: #d6c5f4;
+            font-weight: 700;
+        }
+        
+        .score-result {
+            color: white;
+            font-size: 23px;
+            font-weight: 800;
+            margin: 5px 0 12px;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            border-radius: 20px;
+            background: #ffffff30;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #c2a5ff, #ffabd4);
+            transition: width 1s ease;
+        }
+        
+        .score-message {
+            font-size: 11px;
+            color: #e6d9f5;
+            margin-top: 10px;
+        }
+        /* NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e5dbea;
+            margin-top: 35px;
+            padding-top: 22px;
+            gap: 10px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .back-btn {
+            background: #81758e;
+            color: white;
+        }
+        
+        .home-btn {
+            color: white;
+            background: linear-gradient(135deg, #9670d8, #c08af0);
+        }
+        
+        .next-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            font-size: 11px;
+            color: #988da6;
+            font-weight: 700;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #aa9bb4;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+        /* CONFETTI */
+        
+        .confetti {
+            position: fixed;
+            top: -15px;
+            width: 9px;
+            height: 14px;
+            z-index: 100;
+            pointer-events: none;
+            animation: fall 2.5s linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        /* MOBILE */
+        
+        @media(max-width:700px) {
+            body {
+                padding: 12px 8px;
+            }
+            .page {
+                padding: 18px;
+                border-radius: 17px;
+            }
+            .choices {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .reading-row {
+                flex-direction: column;
+            }
+            .side-column {
+                width: 100%;
+            }
+            .picture {
+                width: 100%;
+                min-height: 110px;
+            }
+            .passage {
+                text-align: left;
+            }
+            .lesson {
+                font-size: 19px;
+            }
+            .unit {
+                font-size: 18px;
+            }
+            .navigation {
+                gap: 8px;
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="page">
+
+        <header class="header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH</b>
+        </header>
+
+        <div class="lesson">Lesson 2: Our Friendly Environment</div>
+        <div class="subtitle">Why we must protect our environment</div>
+
+        <h2>Reading</h2>
+
+        <!-- EXERCISE 1 -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">1</span>
+                <span>In pairs, ask and answer the following questions.</span>
+            </div>
+
+            <ol class="questions" type="a">
+                <li>
+                    Is the climate changing in our country?
+                    <textarea placeholder="Write your answer here..."></textarea>
+                </li>
+                <li>
+                    Is it getting hotter or colder?
+                    <textarea placeholder="Write your answer here..."></textarea>
+                </li>
+            </ol>
+
+        </section>
+
+        <!-- EXERCISE 2 -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">2</span>
+                <span>Which of the following occurs in our country? Compare your answers with your friend.</span>
+            </div>
+
+            <div class="choices">
+
+                <label class="choice"><input type="checkbox"> 1. Earthquakes</label>
+                <label class="choice"><input type="checkbox"> 2. Floods</label>
+                <label class="choice"><input type="checkbox"> 3. Droughts</label>
+                <label class="choice"><input type="checkbox"> 4. Tsunamis</label>
+                <label class="choice"><input type="checkbox"> 5. Storms</label>
+                <label class="choice"><input type="checkbox"> 6. Landslides</label>
+                <label class="choice"><input type="checkbox"> 7. Avalanches</label>
+                <label class="choice"><input type="checkbox"> 8. Wildfires</label>
+
+            </div>
+        </section>
+
+        <!-- EXERCISE 3A -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">3a</span>
+                <span>Read the passage and fill each blank with the correct subheading given below.</span>
+            </div>
+
+            <div class="questions">
+                <b>Choose from these subheadings:</b>
+                <ol>
+                    <li>Human activities that are harmful to the environment</li>
+                    <li>Environmental problems</li>
+                    <li>The ecosystem of our earth</li>
+                </ol>
+            </div>
+
+            <div class="reading">
+
+                <span class="subheading">(1) Choose the correct subheading:</span>
+
+                <select class="sub-select" data-answer="The ecosystem of our earth">
+                    <option value="">-- Select an answer --</option>
+                    <option value="The ecosystem of our earth">The ecosystem of our earth</option>
+                    <option value="Environmental problems">Environmental problems</option>
+                    <option value="Human activities that are harmful to the environment">Human activities that are harmful to the environment</option>
+                </select>
+
+                <div class="reading-row">
+                    <div class="picture">
+                        <img src="pic/big tree.png" alt="The ecosystem of our earth">
+                    </div>
+                    <p class="passage">
+                        The earth on which we live is full of wonderful things. Humans and animals breathe in oxygen, whereas trees absorb carbon dioxide. The earth's atmosphere provides us with oxygen and the sun gives us warmth, light and energy free of charge. We can get
+                        water, which is essential for our daily life, from the rain. We can get basic needs such as food, clothing and shelter from our natural environment. We can say that our environment is very friendly to us, and we have a balanced
+                        ecosystem.
+                    </p>
+                </div>
+
+                <span class="subheading">(2) Choose the correct subheading:</span>
+
+                <select class="sub-select" data-answer="Human activities that are harmful to the environment">
+                    <option value="">-- Select an answer --</option>
+                    <option value="The ecosystem of our earth">The ecosystem of our earth</option>
+                    <option value="Environmental problems">Environmental problems</option>
+                    <option value="Human activities that are harmful to the environment">Human activities that are harmful to the environment</option>
+                </select>
+
+                <div class="reading-row">
+
+                    <p class="passage">
+                        Our environment is now in great danger due to human activities, such as cutting down trees, overfishing, and burning fossil fuels. Many trees are being cut down for housing and farming as the world's population is growing faster. As a result, many wild
+                        animals have lost their homes. Some species have disappeared, and some are now endangered.
+
+                        <br><br> The quality of soil is being degraded because people are using chemical fertilizers to grow plants. Many factories are burning fossil fuels and emitting dangerous greenhouse gases. As a result, the globe is getting warmer
+                        and warmer. The ozone layer above the earth's surface is getting thinner and thinner, and dangerous rays from space are coming into the atmosphere.
+
+                        <br><br> Moreover, many factories are disposing of their chemical wastes in rivers and seas. This causes water pollution, and humans and animals do not have enough clean drinking water. In addition, fish in the sea almost run out
+                        because of overfishing, which is now a serious threat to food security. We will have less fish to eat in the future.
+
+                        <br><br> Obviously, our beautiful environment is being destroyed now because of human activities. If, one day, our environment stopped providing us with our basic needs, what would we do?
+                    </p>
+
+                    <div class="side-column">
+                        <div class="picture city">
+                            <img src="pic/factory.png" alt="Human activities harmful to the environment">
+                        </div>
+                        <div class="picture city">
+                            <img src="pic/images (13).png" alt="More human activities harmful to the environment">
+                        </div>
+                    </div>
+
+                </div>
+
+                <span class="subheading">(3) Choose the correct subheading:</span>
+
+                <select class="sub-select" data-answer="Environmental problems">
+                    <option value="">-- Select an answer --</option>
+                    <option value="The ecosystem of our earth">The ecosystem of our earth</option>
+                    <option value="Environmental problems">Environmental problems</option>
+                    <option value="Human activities that are harmful to the environment">Human activities that are harmful to the environment</option>
+                </select>
+
+                <div class="reading-row">
+                    <div class="picture fish">
+                        <img src="pic/images (14).png" alt="Environmental problems">
+                    </div>
+                    <p class="passage">
+                        Think about the environmental problems in the passage. Discuss how people can protect the environment and keep the ecosystem balanced.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button class="check-btn" onclick="checkAnswers()">Check Answers</button>
+                <button class="reset-btn" onclick="resetAnswers()">Reset</button>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-label">EXERCISE 3A SCORE</div>
+                <div class="score-result" id="result">Not checked yet</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+                <div class="score-message" id="message">Choose your answers to see your score!</div>
+            </div>
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="ict1.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • PAGE 3</span>
+
+            <a href="homepage.html">
+                <button class="home-btn">Home</button>
+            </a>
+
+            <a href="ict3.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            KEEP LEARNING • KEEP EXPLORING
+        </div>
+
+    </main>
+
+    <script>
+        function checkAnswers() {
+
+            let selects = document.querySelectorAll(".sub-select");
+            let score = 0;
+
+            selects.forEach(select => {
+
+                select.classList.remove("correct", "wrong");
+
+                if (select.value === select.dataset.answer) {
+                    select.classList.add("correct");
+                    score++;
+                } else {
+                    select.classList.add("wrong");
+                }
+
+            });
+
+            let total = selects.length;
+
+            document.getElementById("result").textContent =
+                "Your score: " + score + " / " + total;
+
+            document.getElementById("progress").style.width =
+                (score / total * 100) + "%";
+
+            let message = document.getElementById("message");
+
+            if (score === total) {
+                message.textContent = "Perfect score! Excellent work!";
+                celebrate();
+            } else if (score >= total / 2) {
+                message.textContent = "Good job! Keep improving!";
+            } else {
+                message.textContent = "Keep trying. You can do it!";
+            }
+
+            document.getElementById("result").animate(
+                [{
+                    transform: "scale(.7)",
+                    opacity: .3
+                }, {
+                    transform: "scale(1.12)",
+                    opacity: 1
+                }, {
+                    transform: "scale(1)",
+                    opacity: 1
+                }], {
+                    duration: 450,
+                    easing: "ease-out"
+                }
+            );
+        }
+
+
+        function resetAnswers() {
+
+            let selects = document.querySelectorAll(".sub-select");
+
+            selects.forEach(select => {
+                select.value = "";
+                select.classList.remove("correct", "wrong");
+            });
+
+            document.getElementById("result").textContent = "Not checked yet";
+            document.getElementById("progress").style.width = "0%";
+            document.getElementById("message").textContent =
+                "Choose your answers to see your score!";
+        }
+
+        function celebrate() {
+
+            const colors = [
+                "#a78bfa",
+                "#ed8bbd",
+                "#ffffff",
+                "#c2a5ff",
+                "#7654c8"
+            ];
+
+            for (let i = 0; i < 60; i++) {
+
+                const piece = document.createElement("div");
+
+                piece.className = "confetti";
+                piece.style.left = Math.random() * 100 + "vw";
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDelay = Math.random() * .8 + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 4000);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

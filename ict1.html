@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Environment - Grade 8</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --dark: #211b3b;
+            --purple: #7654c8;
+            --violet: #a78bfa;
+            --pink: #ed8bbd;
+            --lavender: #eee8ff;
+            --cream: #fffaff;
+            --text: #403653;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #17152f, #30245a, #512c68);
+            background-size: 200% 200%;
+            animation: backgroundMove 12s ease infinite;
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            padding: 30px 15px;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        @keyframes backgroundMove {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        /* BACKGROUND LIGHTS */
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .35;
+            pointer-events: none;
+            z-index: -1;
+            animation: orbFloat 9s ease-in-out infinite alternate;
+        }
+        
+        .orb.one {
+            background: #b58aff;
+            top: 5%;
+            left: -80px;
+        }
+        
+        .orb.two {
+            background: #ff91c8;
+            bottom: 5%;
+            right: -80px;
+            animation-delay: -4s;
+        }
+        
+        @keyframes orbFloat {
+            from {
+                transform: translateY(-20px) scale(1);
+            }
+            to {
+                transform: translateY(55px) scale(1.25);
+            }
+        }
+        /* MAIN PAGE */
+        
+        .page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px;
+            background: var(--cream);
+            border-radius: 23px;
+            box-shadow: 0 25px 80px #0006;
+            animation: pageOpen .9s ease both;
+        }
+        
+        @keyframes pageOpen {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* HEADER */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            color: #9185a8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
+        .unit {
+            display: inline-block;
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 8px 20px #7654c840;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes badgeFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        .subject {
+            color: #8c63ca;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        /* LESSON TITLE */
+        
+        .lesson {
+            background: linear-gradient(110deg, #eee5ff, #f8e8f5, #f1eaff);
+            border-left: 7px solid var(--violet);
+            padding: 20px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 23px;
+            color: #39265e;
+            animation: slideIn .8s ease both;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .subtitle {
+            color: #988da6;
+            font-size: 13px;
+            margin: 13px 0 30px;
+        }
+        /* EXERCISES */
+        
+        .exercise {
+            margin-bottom: 30px;
+            animation: sectionEnter .8s ease both;
+        }
+        
+        @keyframes sectionEnter {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #554078;
+            font-size: 15px;
+        }
+        
+        .number {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 9px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 12px #7654c830;
+        }
+        /* ORDER GRID */
+        
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        
+        .order-card {
+            background: white;
+            border: 1px solid #e5dcef;
+            border-radius: 14px;
+            padding: 13px;
+            text-align: center;
+            box-shadow: 0 4px 12px #0000000c;
+            transition: .3s;
+        }
+        
+        .order-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--violet);
+            box-shadow: 0 10px 22px #7654c825;
+        }
+        
+        .order-card b {
+            font-size: 12px;
+            color: #59466f;
+        }
+        
+        .picture {
+            height: 115px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            overflow: hidden;
+            background: #f5f0fc;
+            transition: .3s;
+        }
+        
+        .picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .order-card:hover .picture {
+            transform: scale(1.04);
+        }
+        
+        .order-card input {
+            width: 65px;
+            padding: 8px;
+            text-align: center;
+            border: 2px solid #e2d8ed;
+            border-radius: 8px;
+            margin-top: 10px;
+            outline: none;
+            font-family: inherit;
+        }
+        
+        .order-card input:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 3px #a78bfa25;
+        }
+        /* READING BOX */
+        
+        .reading {
+            background: linear-gradient(135deg, #f6f0ff, #fff1f8);
+            border: 1px solid #e8d9f3;
+            border-radius: 15px;
+            padding: 23px;
+            font-size: 13px;
+            line-height: 2.7;
+            color: #594b67;
+            box-shadow: 0 6px 20px #39265e0a;
+        }
+        
+        .blank {
+            width: 115px;
+            max-width: 100%;
+            padding: 7px 9px;
+            border: 2px solid #dfd2ec;
+            background: white;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .25s;
+        }
+        
+        .blank:focus {
+            border-color: var(--violet);
+            background: #faf6ff;
+            box-shadow: 0 0 0 4px #a78bfa25;
+            transform: scale(1.03);
+        }
+        
+        .correct {
+            border: 2px solid #39a878 !important;
+            background: #e5f8ef !important;
+            animation: correctPop .4s ease;
+        }
+        
+        .wrong {
+            border: 2px solid #df627c !important;
+            background: #ffebf0 !important;
+            animation: shake .4s ease;
+        }
+        
+        @keyframes correctPop {
+            0% {
+                transform: scale(.9);
+            }
+            60% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-5px);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+            75% {
+                transform: translateX(-3px);
+            }
+        }
+        /* DIAGRAM */
+        
+        .diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 15px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f0eaff, #fff0f7);
+            border: 1px solid #e6d9ef;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px #00000008;
+        }
+        
+        .earth {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #6952b8);
+            overflow: hidden;
+            margin: 15px auto;
+            box-shadow: 0 10px 25px #7654c855;
+            animation: earthFloat 4s ease-in-out infinite;
+            transition: .3s;
+        }
+        
+        .earth img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .earth:hover {
+            transform: scale(1.12) rotate(10deg);
+        }
+        
+        @keyframes earthFloat {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+            50% {
+                transform: translateY(-9px) rotate(5deg);
+            }
+        }
+        
+        .categories {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .circle {
+            width: 115px;
+            height: 115px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            box-shadow: 0 7px 18px #0001;
+            transition: .3s;
+        }
+        
+        .circle:hover {
+            transform: scale(1.08) rotate(-3deg);
+        }
+        
+        .living {
+            background: linear-gradient(135deg, #eadcff, #c8a9f4);
+            border: 3px solid #a78bfa;
+        }
+        
+        .nonliving {
+            background: linear-gradient(135deg, #ffe1ef, #f5b7d4);
+            border: 3px solid #df91bd;
+        }
+        
+        .labels {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 13px;
+        }
+        
+        .labels input {
+            width: 140px;
+        }
+        
+        .arrow {
+            color: #956bc9;
+            font-size: 28px;
+            font-weight: bold;
+            animation: arrowPulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes arrowPulse {
+            0%,
+            100% {
+                transform: translateX(0);
+                opacity: .6;
+            }
+            50% {
+                transform: translateX(5px);
+                opacity: 1;
+            }
+        }
+        /* FOOD CHAIN */
+        
+        .food-chain {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            gap: 12px;
+            margin: 25px 0;
+        }
+        
+        .food-card {
+            flex: 1;
+            text-align: center;
+            background: white;
+            border: 1px solid #e7dcec;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px #0001;
+            transition: .35s;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-9px) scale(1.03);
+            box-shadow: 0 14px 25px #7654c830;
+        }
+        
+        .food-card .picture {
+            height: 140px;
+            border-radius: 0;
+            margin: 0;
+        }
+        
+        .food-card h3 {
+            font-size: 12px;
+            padding: 13px 8px;
+            color: #594b67;
+        }
+        /* QUESTIONS */
+        
+        .questions {
+            background: linear-gradient(135deg, #f2eaff, #fff0f7);
+            border: 1px solid #e8d9f3;
+            padding: 20px;
+            border-radius: 14px;
+            font-size: 13px;
+        }
+        
+        .questions p {
+            margin: 8px 0;
+        }
+        
+        .questions hr {
+            border: 0;
+            border-top: 1px solid #e3d5eb;
+            margin: 12px 0;
+        }
+        /* ACTIVITY */
+        
+        .activity {
+            background: linear-gradient(135deg, #f7efff, #fff0f7);
+            padding: 22px;
+            border: 1px dashed #c3a5dc;
+            border-radius: 15px;
+        }
+        
+        .food-example {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 22px 0;
+        }
+        
+        .food-item {
+            padding: 10px 14px;
+            background: linear-gradient(135deg, #eadfff, #f8ddeb);
+            border: 1px solid #ddc8ed;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 13px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            transition: .3s;
+        }
+        
+        .food-item img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+        
+        .food-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 7px 15px #7654c820;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 110px;
+            padding: 13px;
+            border: 2px solid #dfd2ec;
+            border-radius: 11px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 13px;
+            margin-top: 12px;
+            outline: none;
+            transition: .3s;
+        }
+        
+        textarea:focus {
+            border-color: var(--violet);
+            box-shadow: 0 0 0 4px #a78bfa20;
+        }
+        /* BUTTONS */
+        
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 16px #0002;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #eee8f3;
+            color: #594b67;
+        }
+        /* SCORE PANEL */
+        
+        .score-panel {
+            background: linear-gradient(120deg, #292044, #594080);
+            padding: 18px;
+            border-radius: 14px;
+            color: white;
+            margin-top: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-label {
+            font-size: 11px;
+            color: #d6c5f4;
+            font-weight: 700;
+        }
+        
+        .result {
+            margin-top: 12px;
+            font-weight: 800;
+            color: #8b63ca;
+            font-size: 14px;
+        }
+        
+        .score-panel .result {
+            color: white;
+            font-size: 23px;
+            margin: 5px 0 12px;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            border-radius: 20px;
+            background: #ffffff30;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #c2a5ff, #ffabd4);
+            transition: width 1s ease;
+        }
+        
+        .score-message {
+            font-size: 11px;
+            color: #e6d9f5;
+            margin-top: 10px;
+        }
+        /* NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e5dbea;
+            margin-top: 35px;
+            padding-top: 22px;
+            gap: 10px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .back-btn {
+            background: #81758e;
+            color: white;
+        }
+        
+        .home-btn {
+            color: white;
+            background: linear-gradient(135deg, #9670d8, #c08af0);
+        }
+        
+        .next-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            font-size: 11px;
+            color: #988da6;
+            font-weight: 700;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #aa9bb4;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+        /* CONFETTI */
+        
+        .confetti {
+            position: fixed;
+            top: -15px;
+            width: 9px;
+            height: 14px;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall 2.5s linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        /* MOBILE */
+        
+        @media(max-width:700px) {
+            body {
+                padding: 12px 8px;
+            }
+            .page {
+                padding: 18px;
+                border-radius: 17px;
+            }
+            .diagram {
+                flex-direction: column;
+            }
+            .categories {
+                align-items: center;
+            }
+            .labels {
+                text-align: center;
+            }
+            .food-chain {
+                flex-direction: column;
+            }
+            .food-card {
+                width: 100%;
+            }
+            .order-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .reading {
+                padding: 14px;
+                line-height: 2.5;
+            }
+            .blank {
+                width: 95px;
+            }
+            .lesson {
+                font-size: 19px;
+            }
+            .unit {
+                font-size: 18px;
+            }
+            .arrow {
+                transform: rotate(90deg);
+            }
+        }
+        
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="page">
+
+        <header class="header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH</b>
+        </header>
+
+        <div class="lesson">Lesson 1: Our Environment</div>
+        <div class="subtitle">Understanding the environment and ecosystem</div>
+
+        <!-- EXERCISE 2B -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">2b</span>
+                <span>Listen to a speaker talking about the environment. Number the pictures in Exercise 2a in the order you hear them.</span>
+            </div>
+
+            <p style="font-size:13px;margin-bottom:15px;color:#988da6;">
+                Write the correct order number for each picture. Use the pictures from Exercise 2a on the previous page.
+            </p>
+
+            <div class="order-grid">
+
+                <div class="order-card">
+                    <div class="picture">
+                        <img src="pic/atmo.png" alt="Atmosphere">
+                    </div>
+                    <b>Atmosphere</b><br>
+                    <input type="number" min="1" max="4" placeholder="No.">
+                </div>
+
+                <div class="order-card">
+                    <div class="picture">
+                        <img src="pic/sun light.png" alt="Sunlight">
+                    </div>
+                    <b>Sunlight</b><br>
+                    <input type="number" min="1" max="4" placeholder="No.">
+                </div>
+
+                <div class="order-card">
+                    <div class="picture">
+                        <img src="pic/images (21).png" alt="Plants">
+                    </div>
+                    <b>Plants</b><br>
+                    <input type="number" min="1" max="4" placeholder="No.">
+                </div>
+
+                <div class="order-card">
+                    <div class="picture">
+                        <img src="pic/images (9).png" alt="Sun">
+                    </div>
+                    <b>Sun</b><br>
+                    <input type="number" min="1" max="4" placeholder="No.">
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXERCISE 3 -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">3</span>
+                <span>Listen again and fill in the blanks.</span>
+            </div>
+
+            <div class="reading">
+
+                Hi everyone. My name is Min Min. I'm a Grade 8 student. I'm here today to talk about our environment and the ecosystem.
+
+                <br><br> First of all, let me explain what 'environment' means. It can be defined as the natural world around us. In other words, it is made up of living things such as
+
+                <input class="blank" data-answer="people" placeholder="(1)" autocomplete="off">, animals and plants, and non-living things such as air, water, and
+
+                <input class="blank" data-answer="rocks" placeholder="(2)" autocomplete="off">.
+
+                <br><br> A layer of
+
+                <input class="blank" data-answer="air" placeholder="(3)" autocomplete="off"> surrounding the earth is called the earth's atmosphere. About 29% of the earth's surface is land, and the remaining 71% is covered with
+
+                <input class="blank" data-answer="water" placeholder="(4)" autocomplete="off">. The rays of light which the sun scatters on the earth's surface are known as
+
+                <input class="blank" data-answer="sunlight" placeholder="(5)" autocomplete="off">.
+
+                <br><br> A very interesting thing is that living things and
+
+                <input class="blank" data-answer="non-living" placeholder="(6)" autocomplete="off"> things interact with one another in the environment. Do you know how
+
+                <input class="blank" data-answer="plants" placeholder="(7)" autocomplete="off"> make their own food? They use sunlight, water, and carbon dioxide from the air to make food for themselves. This is a good example of interaction between living
+                and non-living things. Obviously, such an
+
+                <input class="blank" data-answer="interaction" placeholder="(8)" autocomplete="off"> is known as the ecosystem. Because of human activities, the ecosystem is not well-balanced anymore.
+
+                <br><br> May I conclude by asking, "Who is responsible for saving our environment and the ecosystem?" Thanks for your time and attention.
+
+            </div>
+
+            <div class="button-row">
+                <button class="check-btn" onclick="checkGroup('reading')">Check Exercise 3</button>
+                <button class="reset-btn" onclick="resetGroup('reading')">Reset</button>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-label">EXERCISE 3 SCORE</div>
+                <div class="result" id="reading-result">Not checked yet</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="reading-progress"></div>
+                </div>
+                <div class="score-message" id="reading-message">Complete the blanks to see your score!</div>
+            </div>
+
+        </section>
+
+        <!-- EXERCISE 4 -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">4</span>
+                <span>Complete the diagram with the words or phrases in Exercise 3.</span>
+            </div>
+
+            <div class="diagram">
+
+                <div style="text-align:center;">
+                    <strong>Environment</strong>
+                    <div class="earth">
+                        <img src="pic/earth.png" alt="Environment">
+                    </div>
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <div class="categories">
+
+                    <div class="circle living">
+                        Living<br>things
+                    </div>
+
+                    <div class="circle nonliving">
+                        <input class="blank" data-group="diagram" data-answer="non-living" placeholder="(1)" style="width:85px;text-align:center;">
+                    </div>
+
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <div class="labels">
+
+                    <strong>Living things</strong> People
+
+                    <input class="blank" data-group="diagram" data-answer="animals" placeholder="(2)">
+
+                    <input class="blank" data-group="diagram" data-answer="plants" placeholder="(3)">
+
+                    <br>
+
+                    <strong>Non-living things</strong> Air
+
+                    <input class="blank" data-group="diagram" data-answer="water" placeholder="(4)">
+
+                    <input class="blank" data-group="diagram" data-answer="rocks" placeholder="(5)">
+
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button class="check-btn" onclick="checkGroup('diagram')">Check Exercise 4</button>
+                <button class="reset-btn" onclick="resetGroup('diagram')">Reset</button>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-label">EXERCISE 4 SCORE</div>
+                <div class="result" id="diagram-result">Not checked yet</div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="diagram-progress"></div>
+                </div>
+                <div class="score-message" id="diagram-message">Complete the diagram to see your score!</div>
+            </div>
+
+        </section>
+
+        <!-- EXERCISE 5A -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">5a</span>
+                <span>Study the interactions among the sun, a banana plant and a monkey.</span>
+            </div>
+
+            <div class="food-chain">
+
+                <div class="food-card">
+                    <div class="picture">
+                        <img src="pic/sun light.png" alt="Sunlight, water and carbon dioxide">
+                    </div>
+                    <h3>Sunlight, water and carbon dioxide</h3>
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <div class="food-card">
+                    <div class="picture">
+                        <img src="pic/images (10).png" alt="Banana plant">
+                    </div>
+                    <h3>Banana plant</h3>
+                </div>
+
+                <div class="arrow">➜</div>
+
+                <div class="food-card">
+                    <div class="picture">
+                        <img src="pic/monkey.png" alt="Monkey">
+                    </div>
+                    <h3>Monkey</h3>
+                </div>
+
+            </div>
+
+            <div class="questions">
+
+                <p><b>A:</b> What does a banana plant need to make its own food?</p>
+                <p><b>B:</b> Sunlight, water and carbon dioxide.</p>
+
+                <hr>
+
+                <p><b>A:</b> What does a monkey eat to live?</p>
+                <p><b>B:</b> Bananas.</p>
+
+            </div>
+
+        </section>
+
+        <!-- EXERCISE 5B -->
+
+        <section class="exercise">
+
+            <div class="heading">
+                <span class="number">5b</span>
+                <span>Draw a diagram showing the interactions among grass, a grasshopper, a frog, and a snake. Explain it to the class.</span>
+            </div>
+
+            <div class="activity">
+
+                <strong>Example food chain:</strong>
+
+                <div class="food-example">
+                    <div class="food-item">
+                        <img src="pic/images (26).png" alt="Grass">
+                        <span>Grass</span>
+                    </div>
+                    <span class="arrow">→</span>
+                    <div class="food-item">
+                        <img src="pic/images (27).png" alt="Grasshopper">
+                        <span>Grasshopper</span>
+                    </div>
+                    <span class="arrow">→</span>
+                    <div class="food-item">
+                        <img src="pic/images (28).png" alt="Frog">
+                        <span>Frog</span>
+                    </div>
+                    <span class="arrow">→</span>
+                    <div class="food-item">
+                        <img src="pic/images (29).png" alt="Snake">
+                        <span>Snake</span>
+                    </div>
+                </div>
+
+                <p style="font-size:13px;">
+                    <b>Explanation:</b> The grasshopper eats grass, the frog eats the grasshopper, and the snake eats the frog.
+                </p>
+
+                <br>
+
+                <strong>Write your own explanation:</strong>
+
+                <textarea placeholder="Write your explanation here..."></textarea>
+
+            </div>
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="ict.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • PAGE 1</span>
+
+            <a href="homepage.html">
+                <button class="home-btn">Home</button>
+            </a>
+
+            <a href="ict2.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+        /* CHECK ANSWERS */
+
+        function checkGroup(group) {
+
+            let inputs;
+
+            if (group === "reading") {
+                inputs = document.querySelectorAll(".reading .blank");
+            } else {
+                inputs = document.querySelectorAll('[data-group="' + group + '"]');
+            }
+
+            let score = 0;
+
+            inputs.forEach(input => {
+
+                let answer = input.value.trim().toLowerCase();
+                let correct = input.dataset.answer.toLowerCase();
+
+                input.classList.remove("correct", "wrong");
+
+                if (answer === correct) {
+                    input.classList.add("correct");
+                    score++;
+                } else {
+                    input.classList.add("wrong");
+                }
+
+            });
+
+            let result = document.getElementById(group + "-result");
+            let progress = document.getElementById(group + "-progress");
+            let message = document.getElementById(group + "-message");
+
+            result.textContent = "Your score: " + score + " / " + inputs.length;
+
+            progress.style.width = (score / inputs.length * 100) + "%";
+
+            if (score === inputs.length) {
+                message.textContent = "Perfect score! Excellent work!";
+                celebrate();
+            } else if (score >= inputs.length / 2) {
+                message.textContent = "Good job! Keep improving!";
+            } else {
+                message.textContent = "Keep trying. You can do it!";
+            }
+
+            result.animate(
+                [{
+                    transform: "scale(.7)",
+                    opacity: .3
+                }, {
+                    transform: "scale(1.12)",
+                    opacity: 1
+                }, {
+                    transform: "scale(1)",
+                    opacity: 1
+                }], {
+                    duration: 450,
+                    easing: "ease-out"
+                }
+            );
+        }
+
+        /* RESET ANSWERS */
+
+        function resetGroup(group) {
+
+            let inputs;
+
+            if (group === "reading") {
+                inputs = document.querySelectorAll(".reading .blank");
+            } else {
+                inputs = document.querySelectorAll('[data-group="' + group + '"]');
+            }
+
+            inputs.forEach(input => {
+                input.value = "";
+                input.classList.remove("correct", "wrong");
+            });
+
+            document.getElementById(group + "-result").textContent =
+                "Not checked yet";
+
+            document.getElementById(group + "-progress").style.width = "0%";
+
+            document.getElementById(group + "-message").textContent =
+                "Complete the questions to see your score!";
+        }
+
+        /* CONFETTI */
+
+        function celebrate() {
+
+            const colors = [
+                "#a78bfa",
+                "#ed8bbd",
+                "#ffffff",
+                "#c2a5ff",
+                "#7654c8"
+            ];
+
+            for (let i = 0; i < 60; i++) {
+
+                const piece = document.createElement("div");
+
+                piece.className = "confetti";
+                piece.style.left = Math.random() * 100 + "vw";
+
+                piece.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                piece.style.animationDelay = Math.random() * .8 + "s";
+
+                piece.style.animationDuration =
+                    (1.8 + Math.random() * 1.5) + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 4000);
+            }
+        }
+    </script>
+
+</body>
+
+</html>

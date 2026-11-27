@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading Practice - Grade 8 Unit 6</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #302747;
+            line-height: 1.7;
+            padding: 30px 15px;
+            background: linear-gradient(135deg, #17142f, #49316f, #25204f);
+            background-size: 300% 300%;
+            animation: gradientMove 12s ease infinite;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradientMove {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(5px);
+            opacity: .25;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .orb1 {
+            width: 220px;
+            height: 220px;
+            background: #d49aff;
+            top: 5%;
+            left: -70px;
+        }
+        
+        .orb2 {
+            width: 280px;
+            height: 280px;
+            background: #ff91c8;
+            bottom: 5%;
+            right: -90px;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-35px);
+            }
+        }
+        
+        .page {
+            position: relative;
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px;
+            background: #fffaff;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px #0005;
+            animation: appear .8s ease;
+        }
+        
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            font-size: 12px;
+            font-weight: 800;
+            color: #91869f;
+            letter-spacing: 2px;
+        }
+        
+        .unit {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 8px 22px;
+            color: white;
+            background: linear-gradient(135deg, #9561d8, #5935a0);
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: 800;
+        }
+        
+        .subject {
+            color: #8855c5;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        
+        .lesson {
+            padding: 18px 20px;
+            background: linear-gradient(100deg, #eee2ff, #fce8f5);
+            border-left: 6px solid #a36cdb;
+            border-radius: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            color: #54347d;
+        }
+        
+        .topic {
+            padding: 13px 17px;
+            margin: 15px 0 28px;
+            background: #fff0f8;
+            border: 1px solid #f0c9e1;
+            border-radius: 10px;
+            font-size: 13px;
+            color: #805078;
+        }
+        
+        h2 {
+            color: #c45b91;
+            font-size: 22px;
+            margin: 30px 0 15px;
+        }
+        
+        h3 {
+            color: #8050b8;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+        
+        .section {
+            margin: 20px 0;
+            padding: 22px;
+            background: white;
+            border: 1px solid #eee2f5;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px #35204d10;
+            transition: .3s;
+        }
+        
+        .section:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px #35204d18;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #443653;
+        }
+        
+        .num {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            padding: 4px 11px;
+            border-radius: 7px;
+            margin-right: 8px;
+        }
+        
+        .reading-box {
+            padding: 24px;
+            background: linear-gradient(145deg, #faf6ff, #fff5fa);
+            border: 1px solid #eadcff;
+            border-radius: 13px;
+        }
+        
+        .reading-box h3 {
+            text-align: center;
+            font-size: 20px;
+            color: #7045a5;
+            margin-bottom: 18px;
+        }
+        
+        .reading-box p {
+            font-size: 14px;
+            line-height: 2;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .highlight {
+            margin-top: 18px;
+            padding: 15px;
+            background: #fce8f5;
+            border-left: 4px solid #d77eaf;
+            border-radius: 9px;
+            font-size: 13px;
+            color: #805078;
+            font-weight: 600;
+        }
+        
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+        
+        .word {
+            padding: 15px;
+            border: 1px solid #eadcff;
+            background: #faf7ff;
+            border-radius: 10px;
+            transition: .3s;
+        }
+        
+        .word:hover {
+            transform: translateY(-3px);
+            background: #f3eaff;
+        }
+        
+        .word strong {
+            display: block;
+            color: #8050b8;
+            font-size: 14px;
+        }
+        
+        .word span {
+            font-size: 12px;
+            color: #766987;
+        }
+        
+        .tip {
+            padding: 15px;
+            margin: 12px 0;
+            background: #faf7ff;
+            border: 1px solid #eadcff;
+            border-radius: 10px;
+        }
+        
+        .tip strong {
+            color: #8050b8;
+            font-size: 14px;
+        }
+        
+        .tip p {
+            font-size: 13px;
+            margin-top: 5px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-top: 1px solid #eadfed;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .back-btn,
+        .next-btn,
+        .home-btn {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .25s;
+        }
+        
+        .back-btn {
+            background: #777080;
+            color: white;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            color: white;
+        }
+        
+        .home-btn {
+            background: #fce8f5;
+            color: #9959ca;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+            box-shadow: 0 7px 15px #0002;
+        }
+        
+        @media(max-width:700px) {
+            body {
+                padding: 10px;
+            }
+            .page {
+                padding: 18px;
+                border-radius: 17px;
+            }
+            .lesson {
+                font-size: 18px;
+            }
+            .section {
+                padding: 15px;
+            }
+            .word-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <main class="page">
+
+        <div class="header">
+            <div>
+                <div class="grade">GRADE 8</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH</b>
+        </div>
+
+        <div class="lesson">
+            Reading Practice & Comprehension
+        </div>
+
+        <div class="topic">
+            🌍 Let's Save Our Earth! Learn about protecting the environment through reading.
+        </div>
+
+        <h2>📖 Reading Lesson</h2>
+
+        <section class="section">
+            <p class="section-title">
+                <span class="num">1</span> Read and understand the passage.
+            </p>
+
+            <div class="reading-box">
+
+                <h3>Protecting Our Environment</h3>
+
+                <p>
+                    The environment is everything around us. It includes the air we breathe, the water we drink, the land we live on, and all living things. The environment is very important because it provides us with everything we need to live.
+                </p>
+
+                <p>
+                    Today, our environment faces many problems. Air pollution, water pollution, deforestation and rubbish are damaging the natural world. These problems can affect people, animals and plants.
+                </p>
+
+                <p>
+                    We can protect the environment through our daily habits. We should reduce the use of plastic bags and bottles. Instead, we can use reusable bags and containers. We should also recycle paper, glass and plastic.
+                </p>
+
+                <p>
+                    Saving water and electricity is another important way to help the Earth. We should turn off taps after using water and switch off lights and fans when we leave a room. These simple habits help us avoid wasting resources.
+                </p>
+
+                <p>
+                    Trees and plants are also important for the environment. Trees provide oxygen, give shelter to animals and help keep the air clean. We should plant more trees and avoid cutting them down unnecessarily.
+                </p>
+
+                <p>
+                    Everyone has a responsibility to protect the Earth. If we work together and develop environmentally friendly habits, we can make our world cleaner, greener and healthier for future generations.
+                </p>
+
+                <div class="highlight">
+                    Remember: Protecting the environment begins with our everyday actions. Every small action makes a difference.
+                </div>
+
+            </div>
+        </section>
+
+        <h2>🌱 Main Ideas</h2>
+
+        <section class="section">
+            <p class="section-title">
+                <span class="num">2</span> Important ideas from the reading passage.
+            </p>
+
+            <div class="tip">
+                <strong>1. Environmental Problems</strong>
+                <p>Pollution, deforestation and rubbish damage our environment.</p>
+            </div>
+
+            <div class="tip">
+                <strong>2. Reduce and Reuse</strong>
+                <p>We should reduce plastic use and reuse bags, bottles and containers.</p>
+            </div>
+
+            <div class="tip">
+                <strong>3. Save Natural Resources</strong>
+                <p>We should save water and electricity instead of wasting them.</p>
+            </div>
+
+            <div class="tip">
+                <strong>4. Protect Trees and Plants</strong>
+                <p>Planting trees and protecting forests help keep the environment healthy.</p>
+            </div>
+
+            <div class="tip">
+                <strong>5. Everyone Can Help</strong>
+                <p>People can protect the Earth by practising environmentally friendly habits.</p>
+            </div>
+        </section>
+
+        <h2>📝 Vocabulary</h2>
+
+        <section class="section">
+            <p class="section-title">
+                <span class="num">3</span> Learn these important words and their meanings.
+            </p>
+
+            <div class="word-grid">
+
+                <div class="word">
+                    <strong>Environment</strong>
+                    <span>The natural world around us.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Pollution</strong>
+                    <span>Harmful substances that make air, water or land dirty.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Deforestation</strong>
+                    <span>The cutting down of many trees.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Reusable</strong>
+                    <span>Something that can be used again.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Recycle</strong>
+                    <span>To use old materials to make new products.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Resources</strong>
+                    <span>Useful supplies such as water, trees and energy.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Responsibility</strong>
+                    <span>A duty to do something or take care of something.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Future generations</strong>
+                    <span>People who will live in the future.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Surroundings</strong>
+                    <span>The area around a person or place.</span>
+                </div>
+
+                <div class="word">
+                    <strong>Environmentally friendly</strong>
+                    <span>Not harmful to the natural environment.</span>
+                </div>
+
+            </div>
+        </section>
+
+        <h2>📚 Reading Skills</h2>
+
+        <section class="section">
+            <p class="section-title">
+                <span class="num">4</span> Useful reading techniques.
+            </p>
+
+            <div class="tip">
+                <strong>Skimming</strong>
+                <p>
+                    Reading quickly to understand the general idea of a passage. Focus on the title, headings and main points.
+                </p>
+            </div>
+
+            <div class="tip">
+                <strong>Scanning</strong>
+                <p>
+                    Looking quickly through a passage to find specific information, such as names, dates or important words.
+                </p>
+            </div>
+
+            <div class="tip">
+                <strong>Understanding Context</strong>
+                <p>
+                    Using the words and sentences around an unfamiliar word to understand its meaning.
+                </p>
+            </div>
+
+            <div class="tip">
+                <strong>Finding the Main Idea</strong>
+                <p>
+                    Identifying what a paragraph or passage is mainly about.
+                </p>
+            </div>
+
+        </section>
+
+        <h2>💡 Remember</h2>
+
+        <section class="section">
+            <div class="reading-box">
+                <h3>Be Environmentally Friendly!</h3>
+
+                <p>
+                    We must protect our environment because it is our home. We can help by reducing waste, reusing materials, recycling rubbish, saving water and planting trees.
+                </p>
+
+                <p>
+                    Small actions may seem simple, but when everyone takes part, they can make a big difference.
+                </p>
+            </div>
+        </section>
+
+        <div class="navigation">
+
+            <a href="elesson1.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <a href="homepage.html">
+                <button class="home-btn">⌂ Home</button>
+            </a>
+
+            <span style="font-size:12px;color:#91869f;">
+            Unit 6 • Reading Lesson
+        </span>
+
+            <a href="elesson3.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>

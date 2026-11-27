@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 - Unit 6 - Let's save our earth!</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --dark: #211b3b;
+            --purple: #7654c8;
+            --violet: #a78bfa;
+            --pink: #ed8bbd;
+            --cream: #fffaff;
+            --text: #403653;
+        }
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #17152f, #30245a, #512c68);
+            background-size: 200% 200%;
+            animation: bg 12s ease infinite;
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            padding: 30px 15px;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        @keyframes bg {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .35;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+        
+        .orb.one {
+            background: #b58aff;
+            top: 5%;
+            left: -80px;
+        }
+        
+        .orb.two {
+            background: #ff91c8;
+            bottom: 5%;
+            right: -80px;
+        }
+        
+        @keyframes float {
+            to {
+                transform: translateY(55px) scale(1.25);
+            }
+        }
+        
+        .page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px;
+            background: var(--cream);
+            border-radius: 23px;
+            box-shadow: 0 25px 80px #0006;
+            animation: open .8s ease;
+        }
+        
+        @keyframes open {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            color: #9185a8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
+        .unit {
+            display: inline-block;
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 8px 20px #7654c840;
+        }
+        
+        .subject {
+            color: #8c63ca;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
+        .lesson {
+            background: linear-gradient(110deg, #eee5ff, #f8e8f5, #f1eaff);
+            border-left: 7px solid var(--violet);
+            padding: 20px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 23px;
+            color: #39265e;
+        }
+        
+        .subtitle {
+            color: #988da6;
+            font-size: 13px;
+            margin: 13px 0 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            animation: enter .8s ease both;
+        }
+        
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #554078;
+            font-size: 15px;
+        }
+        
+        .number {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 9px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 12px #7654c830;
+        }
+        
+        .instruction {
+            color: #988da6;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #f6f0ff, #fff1f8);
+            border: 1px solid #e8d9f3;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 6px 20px #39265e0a;
+        }
+        
+        .question {
+            padding: 14px 8px;
+            border-bottom: 1px solid #e8dced;
+            font-size: 13px;
+            color: #594b67;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .q-top {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .q-number {
+            background: #e9ddff;
+            color: #7654c8;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 7px;
+            flex-shrink: 0;
+        }
+        
+        .answer-area {
+            width: 100%;
+            min-height: 76px;
+            padding: 10px 12px;
+            border: 2px solid #dfd2ec;
+            background: white;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 12.5px;
+            color: #403653;
+            resize: vertical;
+            outline: none;
+            transition: .25s;
+        }
+        
+        .answer-area:focus {
+            border-color: var(--violet);
+            background: #faf6ff;
+            box-shadow: 0 0 0 4px #a78bfa25;
+        }
+        
+        .hint-box {
+            display: none;
+            margin-top: 8px;
+            padding: 10px 12px;
+            border-radius: 9px;
+            background: #efe6ff;
+            color: #4a3372;
+            font-size: 12px;
+        }
+        
+        .hint-box.show {
+            display: block;
+        }
+        
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 16px #0002;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #eee8f3;
+            color: #594b67;
+        }
+        
+        .story-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        
+        .story-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background: white;
+            border: 1px solid #e5dcef;
+            border-left: 5px solid var(--violet);
+            border-radius: 14px;
+            padding: 16px 18px;
+            box-shadow: 0 4px 12px #0000000c;
+            transition: .3s;
+        }
+        
+        .story-card.reverse {
+            flex-direction: row-reverse;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px #7654c820;
+        }
+        
+        .story-content {
+            flex: 1;
+        }
+        
+        .story-content h3 {
+            font-size: 14px;
+            color: #39265e;
+            margin-bottom: 6px;
+        }
+        
+        .story-content p {
+            font-size: 12.5px;
+            color: #594b67;
+        }
+        
+        .story-pic {
+            width: 150px;
+            height: 125px;
+            border-radius: 12px;
+            border: 2px dashed #d6c5f4;
+            background: #f6f0ff;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .story-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            font-size: 11px;
+            color: #7654c8;
+            text-align: center;
+            padding: 6px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e5dbea;
+            margin-top: 35px;
+            padding-top: 23px;
+            gap: 10px;
+           
+        }
+        
+        .navigation a {
+            text-decoration: none;
+            
+            
+        }
+        
+        .back-btn {
+            background: #81758e;
+            color: white;
+        }
+        
+        .next-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            font-size: 11px;
+            color: #988da6;
+            font-weight: 700;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #aa9bb4;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+
+        .home-btn {
+            color: white;
+            background: #9a56da;
+        }
+        
+        @media(max-width:700px) {
+            body {
+                padding: 12px 8px;
+            }
+            .page {
+                padding: 18px;
+                border-radius: 17px;
+            }
+            .lesson {
+                font-size: 19px;
+            }
+            .unit {
+                font-size: 18px;
+            }
+            .header {
+                gap: 10px;
+            }
+            .subject {
+                font-size: 11px;
+            }
+            .story-card,
+            .story-card.reverse {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .story-pic {
+                width: 100%;
+                height: 170px;
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none!important;
+                transition: none!important;
+                scroll-behavior: auto!important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="page">
+
+        <header class="header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH ✦</b>
+        </header>
+
+        <div class="lesson">Lesson 4: Let's save our earth!</div>
+        <div class="subtitle">Human activities related to the environment • Rules for saving the environment</div>
+
+        <!-- WRITING 1 -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="number">1</span>
+                <span>Writing — Answer the following questions.</span>
+            </div>
+
+            <p class="instruction">
+                Write your answers in the boxes below, then click "Show Sample Answers" to compare your ideas.
+            </p>
+
+            <div class="question-box" id="writingBox">
+
+                <div class="question">
+                    <div class="q-top">
+                        <span class="q-number">1</span>
+                        <div>What do you do to protect the environment?</div>
+                    </div>
+                    <textarea class="answer-area" placeholder="Write your answer here..."></textarea>
+                    <div class="hint-box">
+                        <b>Sample answer:</b> I plant trees, save water and electricity, and throw rubbish into dustbins.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-top">
+                        <span class="q-number">2</span>
+                        <div>What do you avoid doing to protect the environment?</div>
+                    </div>
+                    <textarea class="answer-area" placeholder="Write your answer here..."></textarea>
+                    <div class="hint-box">
+                        <b>Sample answer:</b> I avoid throwing rubbish carelessly, wasting water, and leaving lights or fans on when not in use.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="q-top">
+                        <span class="q-number">3</span>
+                        <div>Which do you recycle — newspapers, tins, Styrofoam boxes, plastic bottles, glasses, water or leftover rice?</div>
+                    </div>
+                    <textarea class="answer-area" placeholder="Write your answer here..."></textarea>
+                    <div class="hint-box">
+                        <b>Sample answer:</b> I recycle newspapers, tins, plastic bottles, and glasses. (Leftover rice can be used for animals or compost, and we should avoid Styrofoam boxes and save water.)
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button type="button" class="check-btn" onclick="toggleSamples()">✓ Show Sample Answers</button>
+                <button type="button" class="reset-btn" onclick="resetWriting()">↻ Reset</button>
+            </div>
+
+        </section>
+
+        <!-- READING 2a -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="number">2a</span>
+                <span>Read about how these students are trying to save the earth.</span>
+            </div>
+
+            <p class="instruction">
+                Read each student's experience and notice how their daily habits changed to help the environment.
+            </p>
+
+            <div class="story-list">
+
+                <div class="story-card">
+                    <div class="story-content">
+                        <h3>Anika (Calcutta, India)</h3>
+                        <p>
+                            I used to go to school by car. My dad drove me to school. It took about twenty minutes. But now, I bike to school every day. It takes me about half an hour. Definitely, I can save fuel. The air will be cleaner if more people bike instead of driving.
+                        </p>
+                    </div>
+                    <div class="story-pic">
+                        <img src="pic/girl riding bike.png" alt="Put Anika's picture here (anika.jpg)">
+                    </div>
+                </div>
+
+                <div class="story-card reverse">
+                    <div class="story-content">
+                        <h3>Harry (London, UK)</h3>
+                        <p>
+                            I used a lot of electricity until last year. I left the computer on when I was not using it. I had the lights on when I went to bed. I now realize that using too much electricity can cause global warming. So, I switch off the computer when I am not using
+                            it, and the lights, too. I am happy I can save energy and protect the earth.
+                        </p>
+                    </div>
+                    <div class="story-pic">
+                        <img src="pic/using computer.png" alt="Put Harry's picture here (harry.jpg)">
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-content">
+                        <h3>Emily (Wellington, New Zealand)</h3>
+                        <p>
+                            I used to have long baths rather than quick showers. Taking long baths means wasting water. While I was wasting water, people in some parts of the world did not have enough clean water. Being aware of this, I have now changed my habit. I take a shower
+                            and turn off the tap while I am soaping myself. We must save water to protect the environment.
+                        </p>
+                    </div>
+                    <div class="story-pic">
+                        <img src="pic/bathReasons-1143723436-770x533-1_jpg.png" alt="Put Emily's picture here (emily.jpg)">
+                    </div>
+                </div>
+
+                <div class="story-card reverse">
+                    <div class="story-content">
+                        <h3>May Mie (Yangon, Myanmar)</h3>
+                        <p>
+                            I used to throw away the rubbish carelessly. After studying life skills, I realize that it is not good for the environment. So I changed my habit. I sort the rubbish and put different kinds of rubbish in different dustbins. We must reduce the amount of
+                            waste we produce. We must also reuse or recycle paper, plastic bags and bottles, glass, etc.
+                        </p>
+                    </div>
+                    <div class="story-pic">
+                        <img src="pic/taking trash out.png" alt="Put May Mie's picture here (maymie.jpg)">
+                    </div>
+                </div>
+
+                <div class="story-card">
+                    <div class="story-content">
+                        <h3>Abebe (Addis Ababa, Ethiopia)</h3>
+                        <p>
+                            I was not interested in growing trees in the past. One day, our science teacher told us that trees are important because they produce oxygen, which is essential to all of us. Teachers and students in my school grow trees and plants in our school compound
+                            every year. Now, I am growing plants and trees around my house. I water them every evening. I must keep my environment green.
+                        </p>
+                    </div>
+                    <div class="story-pic">
+                        <img src="pic/plant.png" alt="Put Abebe's picture here (abebe.jpg)">
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="ict5.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <a href="homepage.html">
+                <button class="home-btn">Home</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • LESSON 4</span>
+           
+            <a href="ict7.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            GRADE 8 ENGLISH • UNIT 6 • LET'S SAVE OUR EARTH!
+            <br> Keep Learning • Keep Growing
+        </div>
+
+    </main>
+
+    <script>
+        function toggleSamples() {
+            document.querySelectorAll('#writingBox .hint-box').forEach(box => {
+                box.classList.toggle('show');
+            });
+        }
+
+        function resetWriting() {
+            document.querySelectorAll('#writingBox .answer-area').forEach(ta => {
+                ta.value = '';
+            });
+            document.querySelectorAll('#writingBox .hint-box').forEach(box => {
+                box.classList.remove('show');
+            });
+        }
+    </script>
+
+</body>
+
+</html>

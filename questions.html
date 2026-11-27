@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 - Unit 6 Quiz</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #17142f, #49316f, #25204f);
+            color: #302747;
+            padding: 25px 15px;
+            min-height: 100vh;
+        }
+        
+        .page {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px;
+            background: #fffaff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px #0005;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            color: #91869f;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        
+        .unit {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 7px 18px;
+            color: white;
+            background: linear-gradient(135deg, #9561d8, #5935a0);
+            border-radius: 9px;
+            font-size: 18px;
+            font-weight: 800;
+        }
+        
+        .subject {
+            color: #8855c5;
+            font-weight: 800;
+        }
+        
+        .lesson {
+            padding: 18px;
+            background: linear-gradient(100deg, #eee2ff, #fce8f5);
+            border-left: 6px solid #a36cdb;
+            border-radius: 12px;
+            color: #54347d;
+            font-size: 22px;
+            font-weight: 800;
+        }
+        
+        .intro {
+            margin: 15px 0 25px;
+            padding: 13px;
+            background: #fff0f8;
+            border: 1px solid #f0c9e1;
+            border-radius: 10px;
+            color: #805078;
+            font-size: 13px;
+        }
+        
+        h2 {
+            color: #c45b91;
+            font-size: 21px;
+            margin: 30px 0 15px;
+        }
+        
+        .exercise {
+            margin: 18px 0;
+            padding: 22px;
+            background: white;
+            border: 1px solid #eee2f5;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px #35204d10;
+        }
+        
+        .exercise-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #443653;
+        }
+        
+        .num {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            padding: 4px 11px;
+            border-radius: 7px;
+            margin-right: 8px;
+        }
+        
+        .question {
+            padding: 14px;
+            margin: 12px 0;
+            background: #faf7ff;
+            border: 1px solid #eadcff;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+        
+        .question p {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 2px solid #e5d9ed;
+            border-radius: 8px;
+            background: white;
+            font-family: inherit;
+            font-size: 12px;
+            color: #302747;
+            margin-top: 5px;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #a16cdb;
+        }
+        
+        .correct {
+            border: 2px solid #36a878 !important;
+            background: #e5f8ee !important;
+        }
+        
+        .incorrect {
+            border: 2px solid #df6686 !important;
+            background: #fff0f3 !important;
+        }
+        
+        .feedback {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 7px;
+        }
+        
+        .good {
+            color: #218343;
+        }
+        
+        .bad {
+            color: #c33d3d;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        
+        .options label {
+            padding: 10px;
+            background: #f5efff;
+            border: 1px solid #e5d8f5;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .options input {
+            width: auto;
+            margin-right: 6px;
+        }
+        
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .25s;
+            margin: 8px 5px 5px 0;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.08);
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #eee9f3;
+            color: #594b67;
+        }
+        
+        .back-btn {
+            background: #777080;
+            color: white;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            color: white;
+        }
+        
+        .home-btn {
+            background: #fce8f5;
+            color: #9959ca;
+        }
+        
+        .result {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #f3edff;
+            color: #7045a5;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .progress-panel {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #eee3ff, #fce8f5);
+            text-align: center;
+        }
+        
+        .total-score {
+            font-size: 30px;
+            font-weight: 800;
+            color: #9959ca;
+        }
+        
+        .progress-bg {
+            height: 12px;
+            background: #dfd2ed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b77be6, #df83b5);
+            transition: .5s;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-top: 1px solid #eadfed;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        @media(max-width:600px) {
+            body {
+                padding: 10px;
+            }
+            .page {
+                padding: 17px;
+            }
+            .lesson {
+                font-size: 17px;
+            }
+            .exercise {
+                padding: 13px;
+            }
+            .options {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="page">
+
+        <div class="header">
+            <div>
+                <div class="grade">GRADE 8</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH</b>
+        </div>
+
+        <div class="lesson">
+            🌍 Unit 6: Our Environment
+        </div>
+
+        <div class="intro">
+            🌱 Test your knowledge of Lessons 1–4. Complete all four exercises and check your answers!
+        </div>
+
+        <!-- FILL IN THE BLANKS -->
+
+        <h2>Fill in the Blanks</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">1</span> Choose the correct word to complete each sentence.
+            </p>
+
+            <div class="question">
+                <p>1. We should ______ the environment.</p>
+                <select id="b1">
+                <option value="">Choose an answer</option>
+                <option value="protect">protect</option>
+                <option value="pollution">pollution</option>
+                <option value="waste">waste</option>
+            </select>
+                <div class="feedback" id="fb1"></div>
+            </div>
+
+            <div class="question">
+                <p>2. We need ______ air and clean water to stay healthy.</p>
+                <select id="b2">
+                <option value="">Choose an answer</option>
+                <option value="dirty">dirty</option>
+                <option value="clean">clean</option>
+                <option value="plastic">plastic</option>
+            </select>
+                <div class="feedback" id="fb2"></div>
+            </div>
+
+            <div class="question">
+                <p>3. We can ______ water by turning off the tap.</p>
+                <select id="b3">
+                <option value="">Choose an answer</option>
+                <option value="pollute">pollute</option>
+                <option value="save">save</option>
+                <option value="throw">throw</option>
+            </select>
+                <div class="feedback" id="fb3"></div>
+            </div>
+
+            <div class="question">
+                <p>4. We separate plastic, paper and glass for ______.</p>
+                <select id="b4">
+                <option value="">Choose an answer</option>
+                <option value="recycling">recycling</option>
+                <option value="pollution">pollution</option>
+                <option value="shopping">shopping</option>
+            </select>
+                <div class="feedback" id="fb4"></div>
+            </div>
+
+            <div class="question">
+                <p>5. Bicycles do not make ______.</p>
+                <select id="b5">
+                <option value="">Choose an answer</option>
+                <option value="energy">energy</option>
+                <option value="pollution">pollution</option>
+                <option value="trees">trees</option>
+            </select>
+                <div class="feedback" id="fb5"></div>
+            </div>
+
+        </section>
+
+        <!-- MULTIPLE CHOICE -->
+
+        <h2>Multiple Choice</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">2</span> Choose the best answer.
+            </p>
+
+            <div id="choiceQuestions"></div>
+
+        </section>
+
+        <!-- TRUE OR FALSE -->
+
+        <h2>True or False</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">3</span> Read the sentences and choose True or False.
+            </p>
+
+            <div id="tfQuestions"></div>
+
+        </section>
+
+        <!-- MATCHING -->
+
+        <h2>Matching</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">4</span> Match the words with their correct meanings.
+            </p>
+
+            <div id="matchingQuestions"></div>
+
+        </section>
+
+        <!-- BUTTONS -->
+
+        <div style="text-align:center; margin-top:25px;">
+
+            <button class="check-btn" onclick="checkAll()">
+            ✓ Check All Answers
+        </button>
+
+            <button class="reset-btn" onclick="resetAll()">
+            ↻ Reset
+        </button>
+
+        </div>
+
+        <div class="result" id="result">
+            Your Score: Not checked yet
+        </div>
+
+        <!-- PROGRESS -->
+
+        <div class="progress-panel">
+
+            <h3>🏆 Your Learning Progress</h3>
+
+            <div class="total-score" id="totalScore">
+                0 / 20
+            </div>
+
+            <p style="font-size:12px;color:#766987;">
+                Total points
+            </p>
+
+            <div class="progress-bg">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <p id="progressText" style="font-size:12px;margin-top:10px;">
+                Complete the exercises to earn points!
+            </p>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="ict5.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <a href="index.html">
+                <button class="home-btn">⌂ Home</button>
+            </a>
+
+            <span style="font-size:11px;color:#91869f;">
+            Unit 6 • Questions
+        </span>
+
+            <a href="questions2.html">
+                <button class="next-btn">Extra Questions</button>
+            </a>
+
+        </div>
+
+    </main>
+
+    <script>
+        // MULTIPLE CHOICE QUESTIONS
+
+        const choices = [{
+            q: "1. What is reforestation?",
+            options: [
+                "Cutting down trees",
+                "Planting trees again",
+                "Burning forests"
+            ],
+            answer: 1
+        }, {
+            q: "2. Which of these helps save energy?",
+            options: [
+                "Leaving lights on",
+                "Using more electricity",
+                "Turning off lights when leaving"
+            ],
+            answer: 2
+        }, {
+            q: "3. Which activity is environmentally friendly?",
+            options: [
+                "Riding a bicycle",
+                "Throwing rubbish into rivers",
+                "Wasting water"
+            ],
+            answer: 0
+        }, {
+            q: "4. What should we do with plastic bottles?",
+            options: [
+                "Throw them into rivers",
+                "Reuse or recycle them",
+                "Burn them everywhere"
+            ],
+            answer: 1
+        }, {
+            q: "5. Why should we plant more trees?",
+            options: [
+                "To make the air cleaner",
+                "To increase pollution",
+                "To waste water"
+            ],
+            answer: 0
+        }];
+
+        const choiceContainer = document.getElementById("choiceQuestions");
+
+        choices.forEach((q, i) => {
+
+            let html = `
+    <div class="question">
+        <p>${q.q}</p>
+        <div class="options">
+    `;
+
+            q.options.forEach((option, j) => {
+                html += `
+        <label>
+            <input type="radio" name="choice${i}" value="${j}">
+            ${option}
+        </label>
+        `;
+            });
+
+            html += `
+        </div>
+        <div class="feedback" id="cf${i}"></div>
+    </div>
+    `;
+
+            choiceContainer.innerHTML += html;
+
+        });
+
+
+        // TRUE OR FALSE QUESTIONS
+
+        const trueFalse = [{
+            q: "1. We should protect the environment.",
+            answer: true
+        }, {
+            q: "2. Throwing rubbish into rivers helps the environment.",
+            answer: false
+        }, {
+            q: "3. Recycling helps reduce waste.",
+            answer: true
+        }, {
+            q: "4. We must waste water every day.",
+            answer: false
+        }, {
+            q: "5. Planting trees can help make the air cleaner.",
+            answer: true
+        }];
+
+        const tfContainer = document.getElementById("tfQuestions");
+
+        trueFalse.forEach((q, i) => {
+
+            tfContainer.innerHTML += `
+    <div class="question">
+        <p>${q.q}</p>
+
+        <div class="options">
+
+            <label>
+                <input type="radio" name="tf${i}" value="true">
+                True
+            </label>
+
+            <label>
+                <input type="radio" name="tf${i}" value="false">
+                False
+            </label>
+
+        </div>
+
+        <div class="feedback" id="tf${i}feedback"></div>
+    </div>
+    `;
+
+        });
+
+
+        // MATCHING QUESTIONS
+
+        const matching = [{
+            word: "1. Pollution",
+            options: ["Keeping something safe", "Harmful substances in the environment", "Planting trees", "Using something again", "Power used to do work"],
+            answer: 1
+        }, {
+            word: "2. Protect",
+            options: ["Keeping something safe", "Harmful substances in the environment", "Planting trees", "Using something again", "Power used to do work"],
+            answer: 0
+        }, {
+            word: "3. Reforestation",
+            options: ["Keeping something safe", "Harmful substances in the environment", "Planting trees", "Using something again", "Power used to do work"],
+            answer: 2
+        }, {
+            word: "4. Reuse",
+            options: ["Keeping something safe", "Harmful substances in the environment", "Planting trees", "Using something again", "Power used to do work"],
+            answer: 3
+        }, {
+            word: "5. Energy",
+            options: ["Keeping something safe", "Harmful substances in the environment", "Planting trees", "Using something again", "Power used to do work"],
+            answer: 4
+        }];
+
+        const matchContainer = document.getElementById("matchingQuestions");
+
+        matching.forEach((q, i) => {
+
+            let html = `
+    <div class="question">
+        <p>${q.word}</p>
+
+        <select id="m${i}">
+            <option value="">Choose a meaning</option>
+    `;
+
+            q.options.forEach((option, j) => {
+                html += `
+            <option value="${j}">${option}</option>
+        `;
+            });
+
+            html += `
+        </select>
+
+        <div class="feedback" id="mf${i}"></div>
+    </div>
+    `;
+
+            matchContainer.innerHTML += html;
+
+        });
+
+
+        // CHECK ANSWERS
+
+        function clean(value) {
+            return value.trim().toLowerCase();
+        }
+
+        function mark(element, feedback, correct, message) {
+
+            element.classList.remove("correct", "incorrect");
+            feedback.className = "feedback";
+
+            if (correct) {
+                element.classList.add("correct");
+                feedback.textContent = "✓ Correct!";
+                feedback.classList.add("good");
+            } else {
+                element.classList.add("incorrect");
+                feedback.textContent = message;
+                feedback.classList.add("bad");
+            }
+
+        }
+
+        function checkAll() {
+
+            let score = 0;
+
+            // FILL IN THE BLANKS
+
+            const blankAnswers = [
+                "protect",
+                "clean",
+                "save",
+                "recycling",
+                "pollution"
+            ];
+
+            blankAnswers.forEach((answer, i) => {
+
+                const input = document.getElementById("b" + (i + 1));
+                const feedback = document.getElementById("fb" + (i + 1));
+
+                const correct = clean(input.value) === answer;
+
+                mark(
+                    input,
+                    feedback,
+                    correct,
+                    input.value === "" ? "Please choose an answer." : "✗ Correct answer: " + answer
+                );
+
+                if (correct) score++;
+
+            });
+
+
+            // MULTIPLE CHOICE
+
+            choices.forEach((q, i) => {
+
+                const selected = document.querySelector(
+                    `input[name="choice${i}"]:checked`
+                );
+
+                const feedback = document.getElementById("cf" + i);
+
+                const correct = selected &&
+                    Number(selected.value) === q.answer;
+
+                feedback.className = "feedback";
+
+                if (correct) {
+                    score++;
+                    feedback.textContent = "✓ Correct!";
+                    feedback.classList.add("good");
+                } else {
+                    feedback.textContent = selected ?
+                        "✗ Correct answer: " + q.options[q.answer] :
+                        "Please choose an answer.";
+                    feedback.classList.add("bad");
+                }
+
+            });
+
+
+            // TRUE OR FALSE
+
+            trueFalse.forEach((q, i) => {
+
+                const selected = document.querySelector(
+                    `input[name="tf${i}"]:checked`
+                );
+
+                const feedback = document.getElementById(
+                    "tf" + i + "feedback"
+                );
+
+                const correct = selected &&
+                    (selected.value === "true") === q.answer;
+
+                feedback.className = "feedback";
+
+                if (correct) {
+                    score++;
+                    feedback.textContent = "✓ Correct!";
+                    feedback.classList.add("good");
+                } else {
+                    feedback.textContent = selected ?
+                        "✗ Correct answer: " + (q.answer ? "True" : "False") :
+                        "Please choose an answer.";
+                    feedback.classList.add("bad");
+                }
+
+            });
+
+
+            // MATCHING
+
+            matching.forEach((q, i) => {
+
+                const input = document.getElementById("m" + i);
+                const feedback = document.getElementById("mf" + i);
+
+                const correct = Number(input.value) === q.answer &&
+                    input.value !== "";
+
+                mark(
+                    input,
+                    feedback,
+                    correct,
+                    input.value === "" ?
+                    "Please choose an answer." :
+                    "✗ Correct answer: " + q.options[q.answer]
+                );
+
+                if (correct) score++;
+
+            });
+
+
+            // TOTAL SCORE
+
+            document.getElementById("totalScore").textContent =
+                score + " / 20";
+
+            document.getElementById("progress").style.width =
+                (score / 20 * 100) + "%";
+
+            document.getElementById("result").textContent =
+                "Your Final Score: " + score + " / 20";
+
+            document.getElementById("progressText").textContent =
+                score === 20 ?
+                "🎉 Excellent! You got all answers correct!" :
+                score >= 15 ?
+                "🌟 Great work! Keep learning!" :
+                score >= 10 ?
+                "👍 Good effort! Keep practising!" :
+                "📚 Keep studying and try again!";
+
+        }
+
+
+
+
+        function resetAll() {
+
+            document.querySelectorAll("input").forEach(input => {
+                if (input.type === "radio") {
+                    input.checked = false;
+                } else {
+                    input.value = "";
+                }
+
+                input.classList.remove("correct", "incorrect");
+            });
+
+            document.querySelectorAll("select").forEach(select => {
+                select.selectedIndex = 0;
+                select.classList.remove("correct", "incorrect");
+            });
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+                feedback.textContent = "";
+                feedback.className = "feedback";
+            });
+
+            document.getElementById("totalScore").textContent = "0 / 20";
+            document.getElementById("progress").style.width = "0%";
+
+            document.getElementById("progressText").textContent =
+                "Complete the exercises to earn points!";
+
+            document.getElementById("result").textContent =
+                "Your Score: Not checked yet";
+
+        }
+    </script>
+
+</body>
+
+</html>

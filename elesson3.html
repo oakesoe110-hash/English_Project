@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Learning Center - Grade 8</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #211044, #512b7a, #a65c9e);
+            min-height: 100vh;
+            padding: 30px 15px;
+            color: #302044;
+        }
+        
+        .orb {
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: .35;
+            z-index: -1;
+        }
+        
+        .orb.one {
+            background: #ff8bd1;
+            top: 5%;
+            left: 5%;
+        }
+        
+        .orb.two {
+            background: #8d7bff;
+            bottom: 5%;
+            right: 5%;
+        }
+        
+        .container {
+            max-width: 1050px;
+            margin: auto;
+            background: #fff9ff;
+            border-radius: 28px;
+            padding: 35px;
+            box-shadow: 0 20px 60px #16082c66;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #f4d9f1;
+            color: #8d438b;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        h1 {
+            color: #613b83;
+            font-size: clamp(28px, 5vw, 42px);
+            margin: 15px 0 8px;
+        }
+        
+        .subtitle {
+            color: #8b7898;
+            font-size: 14px;
+        }
+        
+        .welcome {
+            background: linear-gradient(120deg, #754b99, #bb70ad);
+            padding: 25px;
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .welcome h2 {
+            margin-bottom: 8px;
+        }
+        
+        .section-title {
+            color: #613b83;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+        }
+        
+        .video-card {
+            background: white;
+            border: 1px solid #eadcf1;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: .3s;
+        }
+        
+        .video-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px #8e5c9c25;
+        }
+        
+        .video-card video {
+            width: 100%;
+            display: block;
+            background: #20152e;
+            aspect-ratio: 16 / 9;
+        }
+        
+        .video-info {
+            padding: 20px;
+        }
+        
+        .video-info h3 {
+            color: #70458c;
+            margin-bottom: 8px;
+        }
+        
+        .video-info p {
+            color: #806f8d;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+        
+        .lesson {
+            margin-top: 35px;
+            background: #f5edf9;
+            padding: 25px;
+            border-radius: 20px;
+        }
+        
+        .lesson h2 {
+            color: #613b83;
+            margin-bottom: 15px;
+        }
+        
+        .lesson p {
+            color: #756281;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+        }
+        
+        .lesson ul {
+            padding-left: 22px;
+            color: #756281;
+            font-size: 14px;
+            line-height: 2;
+        }
+        
+        .tip {
+            margin-top: 20px;
+            background: #fff;
+            border-left: 5px solid #bd79ba;
+            border-radius: 12px;
+            padding: 18px;
+            color: #755c84;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 30px;
+        }
+        
+        button {
+            border: none;
+            padding: 13px 25px;
+            border-radius: 30px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px #4b286633;
+        }
+        
+        .back-btn {
+            background: #eee5f5;
+            color: #70458c;
+        }
+        
+        .next-btn {
+            background: linear-gradient(120deg, #8052a3, #c16cae);
+            color: white;
+        }
+        
+        @media(max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            .navigation {
+                flex-direction: column;
+            }
+            .navigation button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="container">
+
+        <header>
+            <span class="tag">GRADE 8 • ENGLISH • UNIT 6</span>
+            <h1>📚 Video Learning Center</h1>
+            <p class="subtitle">Watch, learn, and discover more about our environment!</p>
+        </header>
+
+        <section class="welcome">
+            <h2>🎓 Welcome to Video Learning!</h2>
+            <p>
+                Welcome to our learning center! Here, you can watch educational videos about the environment and learn important ideas about nature, pollution, ecosystems, and environmental protection. Watch the videos carefully and read the lesson notes below.
+            </p>
+        </section>
+
+        <h2 class="section-title">🎬 Learning Videos</h2>
+
+        <div class="video-grid">
+
+            <!-- VIDEO 1 -->
+            <div class="video-card">
+                <video controls preload="metadata">
+                    <source src = "pic/video_1.mp4" type = "video/mp4">
+                </video>
+
+                <div class="video-info">
+                    <h3>🌍 Introduction to Environment</h3>
+                    <p>
+                        Learn what the environment is and discover the living and non-living things around us.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        </div>
+
+        <section class="lesson">
+
+            <h2>📖 What We Learn From These Videos</h2>
+
+            <p>
+                The environment includes everything around us. It provides the things we need to live, such as air, water, food, and shelter. We should take care of it to maintain a healthy planet.
+            </p>
+
+            <h3 style="color:#8052a3; margin:15px 0 8px;">1. Living Things</h3>
+            <p>
+                Living things include humans, animals, and plants. They need food, water, and suitable conditions to survive.
+            </p>
+
+            <h3 style="color:#8052a3; margin:15px 0 8px;">2. Non-living Things</h3>
+            <p>
+                Non-living things include air, water, rocks, soil, and sunlight. They are important parts of the environment.
+            </p>
+
+            <h3 style="color:#8052a3; margin:15px 0 8px;">3. Environmental Problems</h3>
+            <ul>
+                <li>Air pollution</li>
+                <li>Water pollution</li>
+                <li>Deforestation</li>
+                <li>Plastic waste</li>
+                <li>Climate change</li>
+            </ul>
+
+            <h3 style="color:#8052a3; margin:15px 0 8px;">4. Ways to Protect Nature</h3>
+            <ul>
+                <li>Plant more trees.</li>
+                <li>Save water and electricity.</li>
+                <li>Reduce, reuse, and recycle materials.</li>
+                <li>Put rubbish in the correct bins.</li>
+                <li>Keep rivers, streets, and public places clean.</li>
+            </ul>
+
+            <div class="tip">
+                💡 <b>Learning Tip:</b> Watch each video carefully. Write down new vocabulary and important ideas in your notebook. Try to explain what you learned in your own words.
+            </div>
+
+        </section>
+
+        <div class="navigation">
+            <a href="homepage.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+
+        </div>
+
+    </main>
+</body>
+
+</html>

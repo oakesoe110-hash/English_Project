@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 | Unit 6 - Vocabulary</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --dark: #19152f;
+            --purple: #7656d6;
+            --violet: #a78bfa;
+            --pink: #f3a6c8;
+            --lavender: #eee8ff;
+            --cream: #fffaff;
+            --text: #38304f;
+            --muted: #887d9e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 15px;
+            background: radial-gradient(circle at 10% 15%, #c084fc55, transparent 25%), radial-gradient(circle at 90% 80%, #f9a8d455, transparent 25%), linear-gradient(135deg, #19152f, #35235e, #20204a);
+            background-size: 200% 200%;
+            animation: backgroundMove 12s ease infinite;
+            overflow-x: hidden;
+        }
+        
+        @keyframes backgroundMove {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        /* BACKGROUND DECORATIONS */
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: .4;
+            pointer-events: none;
+            z-index: -1;
+            animation: orbFloat 9s ease-in-out infinite alternate;
+        }
+        
+        .orb.one {
+            background: #b58aff;
+            top: 10%;
+            left: -70px;
+        }
+        
+        .orb.two {
+            background: #ff9fc9;
+            bottom: 5%;
+            right: -70px;
+        }
+        
+        @keyframes orbFloat {
+            from {
+                transform: translateY(-20px) scale(1);
+            }
+            to {
+                transform: translateY(50px) scale(1.25);
+            }
+        }
+        /* MAIN PAGE */
+        
+        .book-page {
+            max-width: 1050px;
+            margin: auto;
+            background: var(--cream);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 80px #0006;
+            animation: pageOpen 1s ease;
+        }
+        
+        @keyframes pageOpen {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(.97);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* HEADER */
+        
+        .unit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+        
+        .grade {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #9689a8;
+            margin-bottom: 7px;
+        }
+        
+        .unit {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+            padding: 12px 27px;
+            border-radius: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px #7656d640;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes badgeFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        .subject {
+            color: #7656d6;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 14px;
+        }
+        /* TITLE */
+        
+        .lesson-title {
+            background: linear-gradient(110deg, #e9ddff, #f8e5f3, #ffe8ee);
+            border-left: 7px solid #9670e8;
+            padding: 24px;
+            border-radius: 14px;
+            font-size: 25px;
+            font-weight: 800;
+            color: #49336e;
+            animation: titleReveal .8s both;
+        }
+        
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .subtitle {
+            margin: 13px 0 30px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        /* SECTION HEADINGS */
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 12px;
+            color: #6845b5;
+            font-size: 21px;
+            font-weight: 800;
+        }
+        
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: #eee6ff;
+            border-radius: 13px;
+            font-size: 22px;
+            box-shadow: 0 5px 12px #7656d61c;
+        }
+        
+        .instruction {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #81758f;
+            margin-bottom: 17px;
+        }
+        /* VOCABULARY CARDS */
+        
+        .word-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+            margin-bottom: 25px;
+        }
+        
+        .word-card {
+            padding: 19px;
+            background: white;
+            border: 2px solid #ece5f5;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px #49336e0a;
+            transition: .35s;
+            animation: cardReveal .7s both;
+        }
+        
+        .word-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #a78bfa;
+            box-shadow: 0 15px 28px #7656d630;
+        }
+        
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .word {
+            color: #6845b5;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .part {
+            display: inline-block;
+            padding: 4px 10px;
+            margin: 5px 0 10px;
+            border-radius: 7px;
+            background: #eee6ff;
+            color: #8050b8;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+        
+        .word-card p {
+            font-size: 12px;
+            line-height: 1.8;
+            color: #655b73;
+        }
+        
+        .example {
+            color: #9685a4 !important;
+            font-style: italic;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid #eee6f5;
+        }
+        
+        .highlight {
+            color: #9959ca;
+            font-weight: 700;
+        }
+        /* GENERAL BOX */
+        
+        .content-box {
+            background: linear-gradient(135deg, #f3efff, #fff0f6);
+            border: 1px solid #e6d9f5;
+            border-radius: 18px;
+            padding: 23px;
+            margin-bottom: 25px;
+            box-shadow: 0 7px 22px #49336e0b;
+        }
+        /* PHRASES */
+        
+        .phrase-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 13px;
+        }
+        
+        .phrase {
+            padding: 16px;
+            background: white;
+            border: 1px solid #e5d8f5;
+            border-radius: 12px;
+            transition: .3s;
+        }
+        
+        .phrase:hover {
+            transform: translateY(-5px);
+            border-color: #a78bfa;
+            box-shadow: 0 8px 18px #7656d620;
+        }
+        
+        .phrase strong {
+            color: #8050b8;
+            font-size: 13px;
+        }
+        
+        .phrase p {
+            font-size: 12px;
+            color: #766987;
+            margin-top: 5px;
+        }
+        /* PARTS OF SPEECH */
+        
+        .speech-card {
+            background: white;
+            border: 2px solid #ece5f5;
+            border-radius: 14px;
+            padding: 19px;
+            margin: 13px 0;
+            transition: .3s;
+        }
+        
+        .speech-card:hover {
+            transform: translateX(6px);
+            border-color: #a78bfa;
+        }
+        
+        .speech-card h3 {
+            color: #6845b5;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .speech-card p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #655b73;
+        }
+        /* NOTES */
+        
+        .note {
+            padding: 16px;
+            margin-top: 14px;
+            background: #fff0f8;
+            border-left: 5px solid #d783b5;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.9;
+            color: #655b73;
+        }
+        
+        .tip {
+            padding: 20px;
+            background: linear-gradient(135deg, #eee3ff, #fce8f5);
+            border: 1px solid #e9d9f5;
+            border-radius: 14px;
+            margin: 15px 0;
+            transition: .3s;
+        }
+        
+        .tip:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px #7656d625;
+        }
+        
+        .tip h3 {
+            color: #6845b5;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        
+        .tip p {
+            font-size: 13px;
+            line-height: 2;
+            color: #655b73;
+        }
+        /* FOOTER NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #e9e0ef;
+            margin-top: 35px;
+            padding-top: 23px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            transition: .25s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.06);
+            box-shadow: 0 8px 17px #0002;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .back-btn {
+            color: white;
+            background: #82758e;
+        }
+        
+        .home-btn {
+            color: #655776;
+            background: #e9e2f0;
+        }
+        
+        .next-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            color: #a095ad;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #aa9db7;
+        }
+        /* MOBILE */
+        
+        @media(max-width:750px) {
+            .word-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width:600px) {
+            body {
+                padding: 12px 8px;
+            }
+            .book-page {
+                padding: 19px;
+                border-radius: 17px;
+            }
+            .word-grid,
+            .phrase-list {
+                grid-template-columns: 1fr;
+            }
+            .lesson-title {
+                font-size: 20px;
+                padding: 18px;
+            }
+            .unit {
+                font-size: 19px;
+            }
+            .content-box {
+                padding: 15px;
+            }
+            .navigation {
+                flex-wrap: wrap;
+            }
+            .page-number {
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="book-page">
+
+        <!-- HEADER -->
+
+        <header class="unit-header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+
+            <div class="subject">ENGLISH ✦</div>
+        </header>
+
+        <!-- TITLE -->
+
+        <div class="lesson-title">
+            📚 Vocabulary & New Words
+        </div>
+
+        <div class="subtitle">
+            🌸 Discover new words • Learn meanings • Improve your English
+        </div>
+
+        <!-- PART 1 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">📖</span> 1. New Vocabulary
+        </h2>
+
+        <p class="instruction">
+            Important words, their meanings and example sentences.
+        </p>
+
+        <div class="word-grid">
+
+            <div class="word-card">
+                <div class="word">Environment</div>
+                <span class="part">NOUN</span>
+                <p>The natural world around us.</p>
+                <p class="example">Example: We should protect our environment.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Pollution</div>
+                <span class="part">NOUN</span>
+                <p>Harmful substances that make air, water or land dirty.</p>
+                <p class="example">Example: Pollution is harmful to nature.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Protect</div>
+                <span class="part">VERB</span>
+                <p>To keep someone or something safe.</p>
+                <p class="example">Example: We must protect the forests.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Recycle</div>
+                <span class="part">VERB</span>
+                <p>To process used materials so they can be used again.</p>
+                <p class="example">Example: We recycle plastic bottles.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Reuse</div>
+                <span class="part">VERB</span>
+                <p>To use something again.</p>
+                <p class="example">Example: We can reuse shopping bags.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Reduce</div>
+                <span class="part">VERB</span>
+                <p>To make something smaller or less.</p>
+                <p class="example">Example: We should reduce plastic waste.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Waste</div>
+                <span class="part">NOUN / VERB</span>
+                <p>Unwanted materials or using something carelessly.</p>
+                <p class="example">Example: Do not waste water.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Energy</div>
+                <span class="part">NOUN</span>
+                <p>Power used to make things work.</p>
+                <p class="example">Example: Solar energy comes from the sun.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Natural</div>
+                <span class="part">ADJECTIVE</span>
+                <p>Existing in nature and not made by people.</p>
+                <p class="example">Example: Trees are natural resources.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Save</div>
+                <span class="part">VERB</span>
+                <p>To prevent something from being wasted or lost.</p>
+                <p class="example">Example: We must save electricity.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Environmentally-friendly</div>
+                <span class="part">ADJECTIVE</span>
+                <p>Not harmful to the environment.</p>
+                <p class="example">Example: Cycling is environmentally-friendly.</p>
+            </div>
+
+            <div class="word-card">
+                <div class="word">Deforestation</div>
+                <span class="part">NOUN</span>
+                <p>The removal or cutting down of forests.</p>
+                <p class="example">Example: Deforestation harms wildlife.</p>
+            </div>
+
+        </div>
+
+        <!-- PART 2 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">💬</span> 2. Useful Vocabulary Phrases
+        </h2>
+
+        <p class="instruction">
+            Common phrases related to protecting the environment.
+        </p>
+
+        <div class="content-box">
+
+            <div class="phrase-list">
+
+                <div class="phrase">
+                    <strong>Save the Earth</strong>
+                    <p>Protect our planet.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Plant trees</strong>
+                    <p>Put trees into the ground to grow.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Save water</strong>
+                    <p>Use water carefully without wasting it.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Reduce waste</strong>
+                    <p>Produce less rubbish.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Recycle materials</strong>
+                    <p>Process used materials for reuse.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Protect wildlife</strong>
+                    <p>Keep wild animals and plants safe.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Clean environment</strong>
+                    <p>A place without harmful rubbish or pollution.</p>
+                </div>
+
+                <div class="phrase">
+                    <strong>Save electricity</strong>
+                    <p>Use electrical power carefully.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PART 3 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">📝</span> 3. Parts of Speech
+        </h2>
+
+        <p class="instruction">
+            Words can have different functions in a sentence.
+        </p>
+
+        <div class="content-box">
+
+            <div class="speech-card">
+                <h3>1. Noun</h3>
+                <p>
+                    A noun is the name of a person, place, thing or idea.
+                </p>
+                <div class="note">
+                    <strong>Examples:</strong> Environment, pollution, energy, waste.
+                </div>
+            </div>
+
+            <div class="speech-card">
+                <h3>2. Verb</h3>
+                <p>
+                    A verb describes an action or something that happens.
+                </p>
+                <div class="note">
+                    <strong>Examples:</strong> Protect, recycle, reuse, reduce, save.
+                </div>
+            </div>
+
+            <div class="speech-card">
+                <h3>3. Adjective</h3>
+                <p>
+                    An adjective describes a noun.
+                </p>
+                <div class="note">
+                    <strong>Examples:</strong> Natural, environmentally-friendly, clean.
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PART 4 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">⭐</span> 4. Important Vocabulary Notes
+        </h2>
+
+        <div class="content-box">
+
+            <div class="tip">
+                <h3>♻️ The 3 Rs</h3>
+                <p><strong>Reduce:</strong> Use fewer resources and produce less waste.</p>
+                <p><strong>Reuse:</strong> Use things again instead of throwing them away.</p>
+                <p><strong>Recycle:</strong> Turn used materials into new products.</p>
+            </div>
+
+            <div class="tip">
+                <h3>🌱 Environmental Actions</h3>
+                <p>Plant more trees.</p>
+                <p>Keep the environment clean.</p>
+                <p>Do not waste water or electricity.</p>
+                <p>Use reusable bags and bottles.</p>
+                <p>Protect animals and forests.</p>
+            </div>
+
+            <div class="tip">
+                <h3>💡 Remember</h3>
+                <p>
+                    Small actions can make a big difference. Everyone can help protect the Earth.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="homepage.html">
+                <button class="home-btn">⌂ Home</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • VOCABULARY</span>
+
+            <a href="elesson1.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            KEEP LEARNING • KEEP EXPLORING ✨
+        </div>
+
+    </main>
+
+</body>
+
+</html>

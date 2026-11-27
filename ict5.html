@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 | Lesson 3 - Environmentally-friendly Lifestyle</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --purple: #7656d6;
+            --violet: #a78bfa;
+            --pink: #f3a6c8;
+            --cream: #fffaff;
+            --text: #38304f;
+            --muted: #887d9e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            padding: 35px 15px;
+            background: radial-gradient(circle at 10% 15%, #c084fc55, transparent 25%), radial-gradient(circle at 90% 80%, #f9a8d455, transparent 25%), linear-gradient(135deg, #19152f, #35235e, #20204a);
+            background-size: 200% 200%;
+            animation: backgroundMove 12s ease infinite;
+            overflow-x: hidden;
+        }
+        
+        @keyframes backgroundMove {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        /* BACKGROUND DECORATIONS */
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(65px);
+            opacity: .4;
+            pointer-events: none;
+            z-index: -1;
+            animation: orbFloat 9s ease-in-out infinite alternate;
+        }
+        
+        .orb.one {
+            background: #b58aff;
+            top: 10%;
+            left: -70px;
+        }
+        
+        .orb.two {
+            background: #ff9fc9;
+            bottom: 5%;
+            right: -70px;
+            animation-delay: -4s;
+        }
+        
+        @keyframes orbFloat {
+            from {
+                transform: translateY(-20px) scale(1);
+            }
+            to {
+                transform: translateY(50px) scale(1.25);
+            }
+        }
+        /* MAIN PAGE */
+        
+        .book-page {
+            max-width: 1050px;
+            margin: auto;
+            background: var(--cream);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 25px 80px #0006;
+            position: relative;
+            overflow: hidden;
+            animation: pageOpen 1s cubic-bezier(.2, .8, .2, 1);
+        }
+        
+        @keyframes pageOpen {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        /* HEADER */
+        
+        .unit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+        
+        .grade {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: #9689a8;
+            margin-bottom: 7px;
+        }
+        
+        .unit {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+            padding: 12px 27px;
+            border-radius: 12px;
+            font-size: 23px;
+            font-weight: 800;
+            box-shadow: 0 8px 20px #7656d640;
+            animation: badgeFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes badgeFloat {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        .subject {
+            color: #7656d6;
+            font-weight: 800;
+            letter-spacing: 3px;
+            font-size: 14px;
+        }
+        /* TITLE */
+        
+        .lesson {
+            background: linear-gradient(110deg, #e9ddff, #f8e5f3, #ffe8ee);
+            border-left: 7px solid #9670e8;
+            padding: 24px;
+            border-radius: 14px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #49336e;
+            position: relative;
+            overflow: hidden;
+            animation: titleReveal .8s .2s both;
+        }
+        
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .subtitle {
+            margin: 13px 0 30px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+        /* SECTION HEADINGS */
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 30px 0 12px;
+            color: #6845b5;
+            font-size: 21px;
+            font-weight: 800;
+        }
+        
+        .section-icon {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            background: #eee6ff;
+            border-radius: 13px;
+            font-size: 13px;
+            font-weight: 800;
+            color: #6845b5;
+            box-shadow: 0 5px 12px #7656d61c;
+            flex-shrink: 0;
+        }
+        
+        .instruction {
+            font-size: 14px;
+            line-height: 1.9;
+            color: #81758f;
+            margin-bottom: 17px;
+        }
+        /* GRAMMAR CARDS */
+        
+        .grammar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+            margin-bottom: 20px;
+        }
+        
+        .grammar-card {
+            background: linear-gradient(135deg, #f3efff, #fff0f6);
+            border: 1px solid #e6d9f5;
+            border-radius: 17px;
+            overflow: hidden;
+            transition: .3s;
+            box-shadow: 0 7px 22px #49336e0b;
+        }
+        
+        .grammar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px #7656d625;
+        }
+        
+        .grammar-card h3 {
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+            color: white;
+            padding: 13px 17px;
+            font-size: 16px;
+        }
+        
+        .grammar-content {
+            padding: 18px;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+        
+        .example {
+            background: #ffffffa8;
+            border-left: 4px solid #a78bfa;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 12px 0;
+            font-style: italic;
+            color: #705a8d;
+        }
+        /* FORM TABLE */
+        
+        .form-card {
+            background: white;
+            border: 1px solid #e6d9f5;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px #49336e0b;
+        }
+        
+        .form-card h3 {
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+            color: white;
+            padding: 13px 17px;
+            font-size: 16px;
+        }
+        
+        .form-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        
+        .form-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee7f5;
+        }
+        
+        .form-table tr:nth-child(even) {
+            background: #faf7ff;
+        }
+        
+        .form-table tr:first-child {
+            background: #eee6ff;
+            font-weight: 800;
+            color: #6845b5;
+            text-align: center;
+        }
+        /* MUST BOX */
+        
+        .must-box {
+            margin-top: 20px;
+            background: linear-gradient(135deg, #f3efff, #fff0f6);
+            border: 1px solid #e6d9f5;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 7px 22px #49336e0b;
+        }
+        
+        .must-box h3 {
+            padding: 13px 18px;
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .must-content {
+            padding: 20px;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+        /* EXERCISE BOX */
+        
+        .exercise {
+            background: linear-gradient(135deg, #f3efff, #fff0f6);
+            border: 1px solid #e6d9f5;
+            border-radius: 18px;
+            padding: 23px;
+            margin-bottom: 30px;
+            box-shadow: 0 7px 22px #49336e0b;
+        }
+        
+        .question-list {
+            padding-left: 28px;
+        }
+        
+        .question-list li {
+            font-size: 13px;
+            line-height: 2.2;
+            margin: 12px 0;
+            color: #554966;
+        }
+        
+        .blank {
+            width: 155px;
+            max-width: 100%;
+            padding: 7px 10px;
+            border: 2px solid #d9cbea;
+            border-radius: 9px;
+            background: white;
+            font-family: inherit;
+            font-size: 13px;
+            color: #6845b5;
+            outline: none;
+            transition: .25s;
+        }
+        
+        .blank:focus {
+            border-color: #9670e8;
+            background: #faf7ff;
+            box-shadow: 0 0 0 4px #9670e820;
+        }
+        
+        .blank.correct {
+            border-color: #32ae83;
+            background: #e3fff3;
+        }
+        
+        .blank.wrong {
+            border-color: #e45d80;
+            background: #fff0f3;
+        }
+        /* BUTTONS */
+        
+        .button-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        button {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            transition: .25s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.06);
+            box-shadow: 0 8px 17px #0002;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .check-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .reset-btn {
+            color: #655776;
+            background: #e9e2f0;
+        }
+        /* SCORE PANEL */
+        
+        .score-panel {
+            margin-top: 22px;
+            background: linear-gradient(120deg, #30234e, #573a83);
+            border-radius: 15px;
+            padding: 18px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-panel::after {
+            content: "★";
+            position: absolute;
+            right: 18px;
+            top: -13px;
+            font-size: 80px;
+            color: #ffffff10;
+        }
+        
+        .score-label {
+            font-size: 12px;
+            color: #d7c5f4;
+            font-weight: 600;
+        }
+        
+        .result {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 5px 0 12px;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 20px;
+            background: #ffffff25;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #c5a5ff, #ffb8d6);
+            transition: width 1s ease;
+        }
+        
+        .score-message {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #eadcf8;
+        }
+        /* WORD BANK */
+        
+        .word-bank {
+            margin: 15px 0 20px;
+            padding: 15px;
+            text-align: center;
+            background: #f8e9ff;
+            border: 1px solid #e4bfd4;
+            border-radius: 12px;
+            font-weight: 700;
+            color: #7045a5;
+            font-size: 13px;
+            line-height: 2;
+        }
+        /* PICTURE GRID */
+        
+        .picture-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .picture-card {
+            border: 2px solid #ece5f5;
+            border-radius: 15px;
+            overflow: hidden;
+            background: white;
+            text-align: center;
+            transition: .3s;
+            box-shadow: 0 5px 15px #49336e0a;
+        }
+        
+        .picture-card:hover {
+            transform: translateY(-7px);
+            border-color: #a78bfa;
+            box-shadow: 0 12px 25px #7656d630;
+        }
+        
+        .picture {
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #eee6ff, #fff0f6);
+            overflow: hidden;
+        }
+        
+        .picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .picture-card p {
+            padding: 12px 8px;
+            margin: 0;
+            font-size: 12px;
+            font-weight: 700;
+            color: #624b8a;
+        }
+        /* SAMPLE */
+        
+        .sample {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 12px;
+            background: #f0f7e9;
+            border: 1px solid #cbdcbb;
+            font-size: 13px;
+            line-height: 2;
+        }
+        
+        .sample strong {
+            color: #4b7c45;
+        }
+        /* CONFETTI */
+        
+        .confetti {
+            position: fixed;
+            top: -15px;
+            width: 9px;
+            height: 14px;
+            z-index: 100;
+            pointer-events: none;
+            animation: confettiFall 2.5s linear forwards;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        /* NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid #e9e0ef;
+            margin-top: 35px;
+            padding-top: 23px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .home-btn {
+            color: white;
+            background: #82758e;
+        }
+        
+        .back-btn {
+            color: white;
+            background: #9b8ba9;
+        }
+        
+        .next-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            color: #a095ad;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        /* FOOTER */
+        
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 11px;
+            color: #aa9db7;
+        }
+        /* MOBILE */
+        
+        @media(max-width: 700px) {
+            body {
+                padding: 12px 8px;
+            }
+            .book-page {
+                padding: 19px;
+                border-radius: 17px;
+            }
+            .grammar-grid {
+                grid-template-columns: 1fr;
+            }
+            .picture-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .lesson {
+                font-size: 19px;
+                padding: 18px;
+            }
+            .unit {
+                font-size: 19px;
+            }
+            .exercise {
+                padding: 15px;
+            }
+            .blank {
+                width: 120px;
+            }
+            .navigation {
+                flex-wrap: wrap;
+            }
+            .page-number {
+                order: 3;
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media(prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="book-page">
+
+        <!-- HEADER -->
+
+        <header class="unit-header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+
+            <div class="subject">ENGLISH</div>
+        </header>
+
+        <!-- TITLE -->
+
+        <div class="lesson">
+            Lesson 3: Environmentally-friendly Lifestyle
+        </div>
+
+        <div class="subtitle">
+            Learn grammar • Understand obligations • Practise English
+        </div>
+
+        <!-- GRAMMAR -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">G1</span> Grammar: Obligation and Prohibition
+        </h2>
+
+        <div class="grammar-grid">
+
+            <section class="grammar-card">
+                <h3>Prohibition</h3>
+
+                <div class="grammar-content">
+
+                    <p>
+                        We use <strong>must not / mustn't</strong> to talk about things we are not allowed to do.
+                    </p>
+
+                    <div class="example">
+                        Example: You mustn't pick flowers in the park.
+                    </div>
+
+                    <h3 style="background:none;color:#6845b5;padding:0;margin-top:15px;">
+                        Lack of Obligation
+                    </h3>
+
+                    <p>
+                        We use <strong>don't / doesn't have to</strong> to talk about things which are not necessary to do.
+                    </p>
+
+                    <div class="example">
+                        Example: I don't have to get up early on Sundays.
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="form-card">
+
+                <h3>Grammar Forms</h3>
+
+                <table class="form-table">
+                    <tr>
+                        <td>Form</td>
+                    </tr>
+
+                    <tr>
+                        <td>(+) must + verb infinitive</td>
+                    </tr>
+
+                    <tr>
+                        <td>(-) must not / mustn't + verb infinitive</td>
+                    </tr>
+
+                    <tr>
+                        <td>(?) Must ... + verb infinitive?</td>
+                    </tr>
+
+                    <tr>
+                        <td>(+) have / has to + verb infinitive</td>
+                    </tr>
+
+                    <tr>
+                        <td>(-) don't / doesn't have to + verb infinitive</td>
+                    </tr>
+
+                    <tr>
+                        <td>(?) Do / Does ... have to + verb infinitive?</td>
+                    </tr>
+                </table>
+
+            </section>
+
+        </div>
+
+        <!-- MUST VS HAVE TO -->
+
+        <section class="must-box">
+
+            <h3>Must vs. Have to</h3>
+
+            <div class="must-content">
+
+                <p>
+                    <strong>(a)</strong> We use <strong>must</strong> to talk about what the speaker thinks is necessary.
+                </p>
+
+                <div class="example">
+                    Example: I must drink a lot of water. It's good for my skin.
+                </div>
+
+                <p>
+                    <strong>(b)</strong> We use <strong>have to</strong> to talk about an obligation imposed on the speaker by others or the situation.
+                </p>
+
+                <div class="example">
+                    Example: I have to show my ID card at the gate.
+                </div>
+
+                <p>
+                    <strong>(c)</strong> We use <strong>must</strong>, instead of <strong>have to</strong>, to recommend someone to do something.
+                </p>
+
+                <div class="example">
+                    Example: You must see this film. It's really good!
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXERCISE 4 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">EX 4</span> Exercise 4: Fill in the Blanks
+        </h2>
+
+        <p class="instruction">
+            Fill each blank with 'must', 'mustn't', 'have / has to', or 'don't / doesn't have to'.
+        </p>
+
+        <div class="exercise">
+
+            <ol class="question-list">
+
+                <li>
+                    You
+                    <input class="blank" data-answer="mustn't" placeholder="Your answer" autocomplete="off"> throw away the rubbish carelessly.
+                </li>
+
+                <li>
+                    We
+                    <input class="blank" data-answer="must" placeholder="Your answer" autocomplete="off"> recycle paper and plastic bottles. It can save our money.
+                </li>
+
+                <li>
+                    Khin Khin
+                    <input class="blank" data-answer="has to" placeholder="Your answer" autocomplete="off"> do the dishes after dinner as her elder sister is ill.
+                </li>
+
+                <li>
+                    You
+                    <input class="blank" data-answer="have to" placeholder="Your answer" autocomplete="off"> put food waste, paper, plastic bottles and glass in different bins.
+                </li>
+
+                <li>
+                    I
+                    <input class="blank" data-answer="don't have to" placeholder="Your answer" autocomplete="off"> take out the rubbish at home, but sometimes I do it to help my dad.
+                </li>
+
+                <li>
+                    People
+                    <input class="blank" data-answer="have to" placeholder="Your answer" autocomplete="off"> cut down trees for housing due to rapid population growth.
+                </li>
+
+                <li>
+                    Campers
+                    <input class="blank" data-answer="mustn't" placeholder="Your answer" autocomplete="off"> catch wild animals, including lizards and snakes.
+                </li>
+
+                <li>
+                    We bought a washing machine yesterday. We
+                    <input class="blank" data-answer="don't have to" placeholder="Your answer" autocomplete="off"> wash the clothes by hand now.
+                </li>
+
+            </ol>
+
+            <div class="button-row">
+                <button class="check-btn" onclick="checkAnswers()">Check Answers</button>
+                <button class="reset-btn" onclick="resetAnswers()">Reset</button>
+            </div>
+
+            <div class="score-panel">
+
+                <div class="score-label">YOUR SCORE</div>
+
+                <div class="result" id="result">0 / 8</div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+
+                <div class="score-message" id="message">
+                    Complete the questions to see your result!
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- EXERCISE 5 -->
+
+        <h2 class="section-heading">
+            <span class="section-icon">EX 5</span> Exercise 5: Looking and Speaking
+        </h2>
+
+        <p class="instruction">
+            In pairs, look at the pictures and say what you must or mustn't do using the verbs given in the box.
+        </p>
+
+        <div class="word-bank">
+            cut down · eat (x2) · grow · recycle · burn off · use
+        </div>
+
+        <div class="picture-grid">
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/vegetables.png" alt="Vegetables and fruit">
+                </div>
+                <p>Vegetables and fruit</p>
+            </div>
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/growing plants.png" alt="Growing plants">
+                </div>
+                <p>Growing plants</p>
+            </div>
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/deforestation.png" alt="Trees">
+                </div>
+                <p>Trees</p>
+            </div>
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/images (22).png" alt="Plastic bottles">
+                </div>
+                <p>Plastic bottles</p>
+            </div>
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/meat.png" alt="Food">
+                </div>
+                <p>Food</p>
+            </div>
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/images (20).png" alt="Rubbish">
+                </div>
+                <p>Rubbish</p>
+            </div>
+
+            <div class="picture-card">
+                <div class="picture">
+                    <img src="pic/images (23).png" alt="Plastic containers">
+                </div>
+                <p>Plastic containers</p>
+            </div>
+
+        </div>
+
+        <div class="sample">
+
+            <strong>Example:</strong>
+
+            <p>
+                A: We <strong>must eat</strong> a lot of vegetables.
+            </p>
+
+            <p>
+                B: We <strong>mustn't use</strong> chemical fertilizers to grow vegetables.
+            </p>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="ict4.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <a href="homepage.html">
+                <button class="home-btn">Home</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • LESSON 3</span>
+
+            <a href="ict6.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            KEEP LEARNING • KEEP EXPLORING
+        </div>
+
+    </main>
+
+    <script>
+        // CHECK ANSWERS
+
+        function checkAnswers() {
+
+            const inputs = document.querySelectorAll(".blank");
+            let score = 0;
+
+            inputs.forEach(input => {
+
+                const userAnswer = input.value.trim().toLowerCase().replace(/\s+/g, " ");
+                const correctAnswer = input.dataset.answer;
+
+                input.classList.remove("correct", "wrong");
+
+                if (userAnswer === correctAnswer) {
+                    input.classList.add("correct");
+                    score++;
+                } else {
+                    input.classList.add("wrong");
+                }
+
+            });
+
+            document.getElementById("result").textContent =
+                score + " / " + inputs.length;
+
+            document.getElementById("progress").style.width =
+                (score / inputs.length * 100) + "%";
+
+            const message = document.getElementById("message");
+
+            if (score === 8) {
+                message.textContent = "Perfect score! Excellent work!";
+                celebrate();
+            } else if (score >= 5) {
+                message.textContent = "Great work! Keep practising!";
+            } else if (score >= 1) {
+                message.textContent = "Good start! Try again to improve!";
+            } else {
+                message.textContent = "Keep learning and try again!";
+            }
+
+            document.getElementById("result").animate([{
+                transform: "scale(.7)",
+                opacity: .3
+            }, {
+                transform: "scale(1.15)",
+                opacity: 1
+            }, {
+                transform: "scale(1)",
+                opacity: 1
+            }], {
+                duration: 450,
+                easing: "ease-out"
+            });
+
+        }
+
+        // RESET ANSWERS
+
+        function resetAnswers() {
+
+            document.querySelectorAll(".blank").forEach(input => {
+                input.value = "";
+                input.classList.remove("correct", "wrong");
+            });
+
+            document.getElementById("result").textContent = "0 / 8";
+
+            document.getElementById("progress").style.width = "0%";
+
+            document.getElementById("message").textContent =
+                "Complete the questions to see your result!";
+
+        }
+
+        // CONFETTI
+
+        function celebrate() {
+
+            const colors = [
+                "#a78bfa",
+                "#f3a6c8",
+                "#ffffff",
+                "#d8b4fe",
+                "#f9c5dd"
+            ];
+
+            for (let i = 0; i < 65; i++) {
+
+                const piece = document.createElement("div");
+
+                piece.className = "confetti";
+
+                piece.style.left = Math.random() * 100 + "vw";
+
+                piece.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                piece.style.animationDelay = Math.random() * .8 + "s";
+
+                piece.style.animationDuration =
+                    (1.8 + Math.random() * 1.5) + "s";
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 4000);
+
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>

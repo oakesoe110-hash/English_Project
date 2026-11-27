@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 8 - Unit 6 - Our Environment</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+         :root {
+            --dark: #211b3b;
+            --purple: #7654c8;
+            --violet: #a78bfa;
+            --pink: #ed8bbd;
+            --cream: #fffaff;
+            --text: #403653;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #17152f, #30245a, #512c68);
+            background-size: 200% 200%;
+            animation: bg 12s ease infinite;
+            font-family: 'Poppins', Arial, sans-serif;
+            color: var(--text);
+            padding: 30px 15px;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+        
+        @keyframes bg {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .orb {
+            position: fixed;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: .35;
+            pointer-events: none;
+            z-index: -1;
+            animation: float 9s ease-in-out infinite alternate;
+        }
+        
+        .orb.one {
+            background: #b58aff;
+            top: 5%;
+            left: -80px;
+        }
+        
+        .orb.two {
+            background: #ff91c8;
+            bottom: 5%;
+            right: -80px;
+        }
+        
+        @keyframes float {
+            to {
+                transform: translateY(55px) scale(1.25);
+            }
+        }
+        
+        .page {
+            max-width: 1000px;
+            margin: auto;
+            padding: 35px;
+            background: var(--cream);
+            border-radius: 23px;
+            box-shadow: 0 25px 80px #0006;
+            animation: open .8s ease;
+        }
+        
+        @keyframes open {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            color: #9185a8;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
+        .unit {
+            display: inline-block;
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 22px;
+            box-shadow: 0 8px 20px #7654c840;
+        }
+        
+        .subject {
+            color: #8c63ca;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+        
+        .lesson {
+            background: linear-gradient(110deg, #eee5ff, #f8e8f5, #f1eaff);
+            border-left: 7px solid var(--violet);
+            padding: 20px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 23px;
+            color: #39265e;
+        }
+        
+        .subtitle {
+            color: #988da6;
+            font-size: 13px;
+            margin: 13px 0 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            animation: enter .8s ease both;
+        }
+        
+        @keyframes enter {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-heading {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #554078;
+            font-size: 15px;
+        }
+        
+        .number {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+            padding: 5px 14px;
+            border-radius: 9px;
+            flex-shrink: 0;
+            box-shadow: 0 5px 12px #7654c830;
+        }
+        
+        .instruction {
+            color: #988da6;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+        /* EXERCISE 1A */
+        
+        .picture-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+        
+        .picture-card {
+            background: white;
+            border: 1px solid #e5dcef;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            box-shadow: 0 4px 12px #0000000c;
+            transition: .3s;
+        }
+        
+        .picture-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--violet);
+            box-shadow: 0 10px 22px #7654c825;
+        }
+        
+        .picture {
+            height: 130px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: .3s;
+            overflow: hidden;
+        }
+        
+        .picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .picture-card:hover .picture {
+            transform: scale(1.04);
+        }
+        
+        .picture-card b {
+            font-size: 12px;
+            color: #59466f;
+        }
+        
+        .picture-card label {
+            display: block;
+            font-size: 11px;
+            color: #988da6;
+            margin-top: 8px;
+        }
+        
+        .picture-card input[type="checkbox"] {
+            accent-color: #7654c8;
+            width: 17px;
+            height: 17px;
+            vertical-align: middle;
+            cursor: pointer;
+        }
+        
+        .air {
+            background: linear-gradient(135deg, #d8eaff, #b8d4f8);
+        }
+        
+        .bacteria {
+            background: linear-gradient(135deg, #d3edff, #b9c9ff);
+        }
+        
+        .mangroves {
+            background: linear-gradient(135deg, #d7eacb, #b2d2a7);
+        }
+        
+        .rocks {
+            background: linear-gradient(135deg, #cdeaff, #9cc8e9);
+        }
+        
+        .soil {
+            background: linear-gradient(135deg, #d9c0a4, #96704f);
+        }
+        
+        .trees {
+            background: linear-gradient(135deg, #d9edcf, #a9cc9c);
+        }
+        
+        .volcano {
+            background: linear-gradient(135deg, #e7c3c0, #bd7778);
+        }
+        
+        .wildlife {
+            background: linear-gradient(135deg, #e8dfc8, #c5b28d);
+        }
+        /* QUESTIONS */
+        
+        .question-box {
+            background: linear-gradient(135deg, #f6f0ff, #fff1f8);
+            border: 1px solid #e8d9f3;
+            border-radius: 15px;
+            padding: 22px;
+            box-shadow: 0 6px 20px #39265e0a;
+        }
+        
+        .question {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 11px 5px;
+            border-bottom: 1px solid #e8dced;
+            font-size: 13px;
+            color: #594b67;
+        }
+        
+        .question:last-child {
+            border-bottom: none;
+        }
+        
+        .q-number {
+            background: #e9ddff;
+            color: #7654c8;
+            font-weight: 800;
+            padding: 2px 9px;
+            border-radius: 7px;
+            flex-shrink: 0;
+        }
+        
+        .blank {
+            width: 120px;
+            max-width: 100%;
+            padding: 6px 9px;
+            border: 2px solid #dfd2ec;
+            background: white;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+            transition: .25s;
+        }
+        
+        .blank:focus {
+            border-color: var(--violet);
+            background: #faf6ff;
+            box-shadow: 0 0 0 4px #a78bfa25;
+        }
+        
+        .correct {
+            border: 2px solid #39a878 !important;
+            background: #e5f8ef !important;
+        }
+        
+        .wrong {
+            border: 2px solid #df627c !important;
+            background: #ffebf0 !important;
+        }
+        
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 19px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .25s;
+        }
+        
+        button:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.05);
+            box-shadow: 0 8px 16px #0002;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #6240aa, #a78bfa);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #eee8f3;
+            color: #594b67;
+        }
+        /* SCORE */
+        
+        .score-panel {
+            background: linear-gradient(120deg, #292044, #594080);
+            padding: 18px;
+            border-radius: 14px;
+            color: white;
+            margin-top: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .score-label {
+            font-size: 11px;
+            color: #d6c5f4;
+            font-weight: 700;
+        }
+        
+        .result {
+            font-weight: 800;
+            font-size: 22px;
+            margin: 5px 0 12px;
+        }
+        
+        .progress-track {
+            width: 100%;
+            height: 9px;
+            border-radius: 20px;
+            background: #ffffff30;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #c2a5ff, #ffabd4);
+            transition: width .7s;
+        }
+        
+        .score-message {
+            font-size: 11px;
+            color: #e6d9f5;
+            margin-top: 10px;
+        }
+        /* EXERCISE 2A */
+        
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 13px;
+        }
+        
+        .visual-card {
+            background: white;
+            border: 1px solid #e5dcef;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px #0000000c;
+            transition: .3s;
+        }
+        
+        .visual-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px #7654c825;
+        }
+        
+        .visual-image {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 10px;
+            overflow: hidden;
+        }
+        
+        .visual-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+        
+        .visual-card h3 {
+            padding: 12px;
+            text-align: center;
+            color: #59466f;
+            font-size: 12px;
+        }
+        
+        .atmosphere {
+            background: linear-gradient(135deg, #c4d9ff, #e3eaff);
+        }
+        
+        .photosynthesis {
+            background: linear-gradient(135deg, #d5edff, #d9f0d3);
+        }
+        
+        .plant-pots {
+            background: linear-gradient(135deg, #e6e2f9, #c9e7d0);
+        }
+        
+        .sunlight {
+            background: linear-gradient(135deg, #ffe5a8, #ffc87c);
+        }
+        /* NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #e5dbea;
+            margin-top: 35px;
+            padding-top: 22px;
+            gap: 10px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .back-btn {
+            background: #81758e;
+            color: white;
+        }
+        
+        .next-btn {
+            color: white;
+            background: linear-gradient(135deg, #6842c2, #a879f4);
+        }
+        
+        .page-number {
+            font-size: 11px;
+            color: #988da6;
+            font-weight: 700;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #aa9bb4;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+        /* CONFETTI */
+        
+        .confetti {
+            position: fixed;
+            top: -15px;
+            width: 9px;
+            height: 14px;
+            z-index: 100;
+            pointer-events: none;
+            animation: fall 2.5s linear forwards;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        /* RESPONSIVE */
+        
+        @media(max-width:700px) {
+            body {
+                padding: 12px 8px;
+            }
+            .page {
+                padding: 18px;
+                border-radius: 17px;
+            }
+            .picture-grid,
+            .visual-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .picture {
+                height: 110px;
+            }
+            .visual-image {
+                height: 130px;
+            }
+            .lesson {
+                font-size: 19px;
+            }
+            .unit {
+                font-size: 18px;
+            }
+            .question {
+                font-size: 12px;
+                flex-wrap: wrap;
+            }
+            .blank {
+                width: 105px;
+            }
+            .header {
+                gap: 10px;
+            }
+            .subject {
+                font-size: 11px;
+            }
+        }
+        
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+
+    <main class="page">
+
+        <header class="header">
+            <div>
+                <div class="grade">GRADE 8 • ENGLISH</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH ✦</b>
+        </header>
+
+        <div class="lesson">Lesson 1: Our Environment</div>
+        <div class="subtitle">Talking about our environment</div>
+
+        <!-- EXERCISE 1A -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="number">1a</span>
+                <span>Look at the pictures and tick (✓) the things you can see in nature.</span>
+            </div>
+
+            <p class="instruction">
+                Select the pictures that show things you can see in nature.
+            </p>
+
+            <div class="picture-grid">
+
+                <div class="picture-card">
+                    <div class="picture air">
+                        <img src="pic/air.png" alt="">
+                    </div>
+                    <b>A. Air</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture bacteria">
+                        <img src="pic/bac.png" alt="">
+                    </div>
+                    <b>B. Bacteria</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture mangroves">
+                        <img src="pic/mangrove.png" alt="">
+                    </div>
+                    <b>C. Mangroves</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture rocks">
+                        <img src="pic/rocks.png" alt="">
+                    </div>
+                    <b>D. Rocks</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture soil">
+                        <img src="pic/images (21).png" alt="">
+                    </div>
+                    <b>E. Soil</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture trees">
+                        <img src="pic/trees.png" alt="">
+                    </div>
+                    <b>F. Trees</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture volcano">
+                        <img src="pic/volcano.png" alt="">
+                    </div>
+                    <b>G. Volcano</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+                <div class="picture-card">
+                    <div class="picture wildlife">
+                        <img src="pic/wildlife.png" alt="">
+                    </div>
+                    <b>H. Wildlife</b>
+                    <label><input type="checkbox" name="nature"> Tick</label>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EXERCISE 1B -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="number">1b</span>
+                <span>Fill each blank with the most appropriate word in Exercise 1a.</span>
+            </div>
+
+            <div class="question-box">
+
+                <div class="question">
+                    <span class="q-number">1</span>
+                    <div>
+                        When a <input class="blank" data-answer="volcano" placeholder="Answer..."> erupts, it forces red hot ashes, gases, rocks, etc. out of the opening at the top.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">2</span>
+                    <div>
+                        Nowadays, safari parks around the world are designed to look like the natural environment for
+                        <input class="blank" data-answer="wildlife" placeholder="Answer..."> to move around freely.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">3</span>
+                    <div>
+                        We need to improve the quality of
+                        <input class="blank" data-answer="soil" placeholder="Answer..."> by using natural fertilizers.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">4</span>
+                    <div>
+                        We cannot see
+                        <input class="blank" data-answer="bacteria" placeholder="Answer...">, which are the cause of many diseases, such as pneumonia and tuberculosis.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">5</span>
+                    <div>
+                        When we were at Ngapali, we took group photos before the big black
+                        <input class="blank" data-answer="rocks" placeholder="Answer..."> on the seashore.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">6</span>
+                    <div>
+                        We cannot see
+                        <input class="blank" data-answer="air" placeholder="Answer...">, but we can prove that it has weight and pressure.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">7</span>
+                    <div>
+                        Our boat turned into the narrow river, and we could clearly see the roots of
+                        <input class="blank" data-answer="mangroves" placeholder="Answer..."> along the riverbanks.
+                    </div>
+                </div>
+
+                <div class="question">
+                    <span class="q-number">8</span>
+                    <div>
+                        We get wood, shelter, and oxygen from
+                        <input class="blank" data-answer="trees" placeholder="Answer...">.
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="button-row">
+                <button class="check-btn" onclick="checkAnswers()">✓ Check Answers</button>
+                <button class="reset-btn" onclick="resetAnswers()">↻ Reset</button>
+            </div>
+
+            <div class="score-panel">
+                <div class="score-label">EXERCISE 1B SCORE</div>
+                <div class="result" id="result">Not checked yet</div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+
+                <div class="score-message" id="message">
+                    Complete all the blanks to see your score!
+                </div>
+            </div>
+
+        </section>
+
+        <!-- EXERCISE 2A -->
+
+        <section class="section">
+
+            <div class="section-heading">
+                <span class="number">2a</span>
+                <span>What do you see in the pictures?</span>
+            </div>
+
+            <p class="instruction">
+                Study the pictures and observe the different parts of our environment.
+            </p>
+
+            <div class="visual-grid">
+
+                <div class="visual-card">
+                    <div class="visual-image atmosphere">
+                        <img src="pic/atmo.png" alt="">
+                    </div>
+                    <h3>A. Earth's Atmosphere</h3>
+                </div>
+
+                <div class="visual-card">
+                    <div class="visual-image photosynthesis">
+                        <img src="pic/Photosynthesis.png" alt="">
+                    </div>
+                    <h3>B. Plant and Sunlight</h3>
+                </div>
+
+                <div class="visual-card">
+                    <div class="visual-image plant-pots">
+                        <img src="pic/plant needs.png" alt="">
+                    </div>
+                    <h3>C. Plants</h3>
+                </div>
+
+                <div class="visual-card">
+                    <div class="visual-image sunlight">
+                        <img src="pic/sun light.png" alt="">
+                    </div>
+                    <h3>D. The Sun</h3>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="homepage.html">
+                <button class="back-btn">← Back</button>
+            </a>
+
+            <span class="page-number">UNIT 6 • PAGE 1</span>
+
+            <a href="ict1.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            GRADE 8 ENGLISH • UNIT 6 • OUR ENVIRONMENT
+            <br> Keep Learning • Keep Growing
+        </div>
+
+    </main>
+
+    <script>
+        // CHECK ANSWERS
+
+        function checkAnswers() {
+
+            const inputs = document.querySelectorAll('.question-box .blank');
+
+            let score = 0;
+
+            inputs.forEach(input => {
+
+                const answer = input.value.trim().toLowerCase();
+                const correct = input.dataset.answer.toLowerCase();
+
+                input.classList.remove('correct', 'wrong');
+
+                if (answer === correct) {
+                    input.classList.add('correct');
+                    score++;
+                } else {
+                    input.classList.add('wrong');
+                }
+
+            });
+
+            document.getElementById('result').textContent =
+                'Your score: ' + score + ' / ' + inputs.length;
+
+            document.getElementById('progress').style.width =
+                (score / inputs.length * 100) + '%';
+
+            const message = document.getElementById('message');
+
+            if (score === inputs.length) {
+                message.textContent = 'Perfect score! Excellent work!';
+                celebrate();
+            } else if (score >= 5) {
+                message.textContent = 'Good job! Keep improving!';
+            } else {
+                message.textContent = 'Keep trying. You can do it!';
+            }
+
+        }
+
+        // RESET ANSWERS
+
+        function resetAnswers() {
+
+            const inputs = document.querySelectorAll('.question-box .blank');
+
+            inputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('correct', 'wrong');
+            });
+
+            document.getElementById('result').textContent = 'Not checked yet';
+
+            document.getElementById('progress').style.width = '0%';
+
+            document.getElementById('message').textContent =
+                'Complete all the blanks to see your score!';
+
+        }
+
+        // CONFETTI
+
+        function celebrate() {
+
+            const colors = [
+                '#a78bfa',
+                '#ed8bbd',
+                '#ffffff',
+                '#c2a5ff',
+                '#7654c8'
+            ];
+
+            for (let i = 0; i < 60; i++) {
+
+                const piece = document.createElement('div');
+
+                piece.className = 'confetti';
+                piece.style.left = Math.random() * 100 + 'vw';
+
+                piece.style.background =
+                    colors[Math.floor(Math.random() * colors.length)];
+
+                piece.style.animationDelay =
+                    Math.random() * .8 + 's';
+
+                document.body.appendChild(piece);
+
+                setTimeout(() => piece.remove(), 3500);
+            }
+
+        }
+    </script>
+
+</body>
+
+</html>

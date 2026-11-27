@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Extra Questions | Grade 8 Unit 6</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* GLOBAL */
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #17142f, #49316f, #25204f);
+            background-size: 300% 300%;
+            animation: gradient 12s ease infinite;
+            color: #302747;
+            padding: 25px 15px;
+            min-height: 100vh;
+        }
+        
+        @keyframes gradient {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        /* FLOATING ORBS */
+        
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(10px);
+            opacity: .3;
+            pointer-events: none;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .orb1 {
+            width: 220px;
+            height: 220px;
+            background: #d49aff;
+            top: 5%;
+            left: -70px;
+        }
+        
+        .orb2 {
+            width: 280px;
+            height: 280px;
+            background: #ff91c8;
+            bottom: 5%;
+            right: -90px;
+            animation-delay: 2s;
+        }
+        
+        .orb3 {
+            width: 130px;
+            height: 130px;
+            background: #8b7aff;
+            top: 55%;
+            right: 15%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-35px);
+            }
+        }
+        /* MAIN PAGE */
+        
+        .page {
+            position: relative;
+            z-index: 1;
+            max-width: 950px;
+            margin: auto;
+            padding: 30px;
+            background: #fffaff;
+            border-radius: 22px;
+            box-shadow: 0 20px 60px #0005;
+            animation: pageEnter .9s ease both;
+        }
+        
+        @keyframes pageEnter {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* HEADER */
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .grade {
+            color: #91869f;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        
+        .unit {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 7px 18px;
+            color: white;
+            background: linear-gradient(135deg, #9561d8, #5935a0);
+            border-radius: 9px;
+            font-size: 17px;
+            font-weight: 800;
+        }
+        
+        .subject {
+            color: #8855c5;
+            font-weight: 800;
+        }
+        /* TITLE */
+        
+        .lesson {
+            padding: 20px;
+            background: linear-gradient(100deg, #eee2ff, #fce8f5);
+            border-left: 6px solid #a36cdb;
+            border-radius: 12px;
+            color: #54347d;
+            font-size: 22px;
+            font-weight: 800;
+            animation: slideIn .8s ease;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .intro {
+            margin: 16px 0 25px;
+            padding: 14px;
+            background: #fff0f8;
+            border: 1px solid #f0c9e1;
+            border-radius: 10px;
+            color: #805078;
+            font-size: 13px;
+        }
+        /* SECTION HEADINGS */
+        
+        h2 {
+            color: #c45b91;
+            font-size: 21px;
+            margin: 30px 0 15px;
+        }
+        /* EXERCISES */
+        
+        .exercise {
+            margin: 18px 0;
+            padding: 22px;
+            background: white;
+            border: 1px solid #eee2f5;
+            border-radius: 15px;
+            box-shadow: 0 5px 18px #35204d10;
+            animation: fadeUp .7s ease both;
+            transition: .3s;
+        }
+        
+        .exercise:hover {
+            box-shadow: 0 10px 25px #7654c822;
+        }
+        
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .exercise-title {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: #443653;
+        }
+        
+        .num {
+            display: inline-block;
+            color: white;
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            padding: 4px 11px;
+            border-radius: 7px;
+            margin-right: 8px;
+        }
+        /* QUESTIONS */
+        
+        .question {
+            padding: 14px;
+            margin: 12px 0;
+            background: #faf7ff;
+            border: 1px solid #eadcff;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: .3s;
+        }
+        
+        .question:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px #7654c822;
+        }
+        
+        .question p {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 2px solid #e5d9ed;
+            border-radius: 8px;
+            background: white;
+            font-family: inherit;
+            font-size: 12px;
+            color: #302747;
+            margin-top: 5px;
+            transition: .25s;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #a16cdb;
+            box-shadow: 0 0 0 3px #a16cdb22;
+        }
+        
+        .correct {
+            border: 2px solid #36a878 !important;
+            background: #e5f8ee !important;
+        }
+        
+        .incorrect {
+            border: 2px solid #df6686 !important;
+            background: #fff0f3 !important;
+        }
+        /* FEEDBACK */
+        
+        .feedback {
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 7px;
+            min-height: 16px;
+        }
+        
+        .good {
+            color: #218343;
+        }
+        
+        .bad {
+            color: #c33d3d;
+        }
+        
+        .feedback:not(:empty) {
+            animation: feedbackPop .35s ease;
+        }
+        
+        @keyframes feedbackPop {
+            from {
+                opacity: 0;
+                transform: scale(.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        /* OPTIONS */
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+        
+        .options label {
+            padding: 10px;
+            background: #f5efff;
+            border: 1px solid #e5d8f5;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .25s;
+        }
+        
+        .options label:hover {
+            background: #eee2ff;
+            transform: translateY(-2px);
+        }
+        
+        .options input {
+            width: auto;
+            margin-right: 6px;
+        }
+        /* BUTTONS */
+        
+        button {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 18px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .25s;
+            margin: 8px 5px 5px 0;
+        }
+        
+        button:hover {
+            transform: translateY(-3px) scale(1.03);
+            filter: brightness(1.08);
+            box-shadow: 0 7px 18px #7654c844;
+        }
+        
+        button:active {
+            transform: scale(.95);
+        }
+        
+        .check-btn {
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            color: white;
+        }
+        
+        .reset-btn {
+            background: #eee9f3;
+            color: #594b67;
+        }
+        
+        .back-btn {
+            background: #777080;
+            color: white;
+        }
+        
+        .next-btn {
+            background: linear-gradient(135deg, #a16cdb, #7045b0);
+            color: white;
+        }
+        
+        .home-btn {
+            background: #fce8f5;
+            color: #9959ca;
+        }
+        /* RESULT */
+        
+        .result {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #f3edff;
+            color: #7045a5;
+            font-weight: 700;
+            text-align: center;
+            transition: .3s;
+        }
+        
+        .result.pop {
+            animation: scorePop .5s ease;
+        }
+        
+        @keyframes scorePop {
+            50% {
+                transform: scale(1.06);
+            }
+        }
+        /* PROGRESS */
+        
+        .progress-panel {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #eee3ff, #fce8f5);
+            text-align: center;
+        }
+        
+        .total-score {
+            font-size: 32px;
+            font-weight: 800;
+            color: #9959ca;
+            margin: 5px;
+        }
+        
+        .progress-bg {
+            height: 13px;
+            background: #dfd2ed;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b77be6, #df83b5);
+            transition: width .8s cubic-bezier(.2, .8, .2, 1);
+            border-radius: 20px;
+        }
+        /* NAVIGATION */
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-top: 1px solid #eadfed;
+            margin-top: 30px;
+            padding-top: 20px;
+        }
+        
+        .navigation a {
+            text-decoration: none;
+        }
+        
+        .footer {
+            text-align: center;
+            color: #a395b5;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-top: 25px;
+        }
+        /* MOBILE */
+        
+        @media(max-width:600px) {
+            body {
+                padding: 10px;
+            }
+            .page {
+                padding: 17px;
+            }
+            .lesson {
+                font-size: 17px;
+            }
+            .exercise {
+                padding: 13px;
+            }
+            .options {
+                grid-template-columns: 1fr;
+            }
+            .navigation {
+                justify-content: center;
+            }
+        }
+        /* ACCESSIBILITY */
+        
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <main class="page">
+
+        <!-- HEADER -->
+
+        <div class="header">
+            <div>
+                <div class="grade">GRADE 8</div>
+                <div class="unit">UNIT 6</div>
+            </div>
+            <b class="subject">ENGLISH ✦</b>
+        </div>
+
+        <div class="lesson">
+            🌍 Unit 6: Our Environment
+            <div style="font-size:14px;margin-top:5px;">
+                Extra Questions & Practice
+            </div>
+        </div>
+
+        <div class="intro">
+            🌱 Welcome to the extra practice quiz! Test your knowledge of the environment, pollution, recycling and protecting our planet.
+            <br><br> ✨ There are 20 questions. Each correct answer earns 1 point.
+        </div>
+
+        <!-- FILL IN THE BLANKS -->
+
+        <h2>✏️ Fill in the Blanks</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">1</span> Choose the correct word to complete each sentence.
+            </p>
+
+            <div class="question">
+                <p>1. Trees absorb ______ from the air.</p>
+                <select id="b1">
+                <option value="">Choose an answer</option>
+                <option value="carbon dioxide">carbon dioxide</option>
+                <option value="plastic">plastic</option>
+                <option value="noise">noise</option>
+            </select>
+                <div class="feedback" id="fb1"></div>
+            </div>
+
+            <div class="question">
+                <p>2. We should use both sides of a sheet of ______.</p>
+                <select id="b2">
+                <option value="">Choose an answer</option>
+                <option value="glass">glass</option>
+                <option value="paper">paper</option>
+                <option value="metal">metal</option>
+            </select>
+                <div class="feedback" id="fb2"></div>
+            </div>
+
+            <div class="question">
+                <p>3. The three Rs are Reduce, Reuse and ______.</p>
+                <select id="b3">
+                <option value="">Choose an answer</option>
+                <option value="remove">remove</option>
+                <option value="recycle">recycle</option>
+                <option value="repair">repair</option>
+            </select>
+                <div class="feedback" id="fb3"></div>
+            </div>
+
+            <div class="question">
+                <p>4. Cutting down too many trees causes ______.</p>
+                <select id="b4">
+                <option value="">Choose an answer</option>
+                <option value="deforestation">deforestation</option>
+                <option value="recycling">recycling</option>
+                <option value="gardening">gardening</option>
+            </select>
+                <div class="feedback" id="fb4"></div>
+            </div>
+
+            <div class="question">
+                <p>5. We should put rubbish into a ______.</p>
+                <select id="b5">
+                <option value="">Choose an answer</option>
+                <option value="river">river</option>
+                <option value="dustbin">dustbin</option>
+                <option value="forest">forest</option>
+            </select>
+                <div class="feedback" id="fb5"></div>
+            </div>
+
+        </section>
+
+        <!-- MULTIPLE CHOICE -->
+
+        <h2>🎯 Multiple Choice</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">2</span> Choose the best answer.
+            </p>
+
+            <div id="choiceQuestions"></div>
+
+        </section>
+
+        <!-- TRUE FALSE -->
+
+        <h2>☑️ True or False</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">3</span> Decide whether each statement is True or False.
+            </p>
+
+            <div id="tfQuestions"></div>
+
+        </section>
+
+        <!-- MATCHING -->
+
+        <h2>🔗 Matching</h2>
+
+        <section class="exercise">
+
+            <p class="exercise-title">
+                <span class="num">4</span> Match each word with its correct meaning.
+            </p>
+
+            <div id="matchingQuestions"></div>
+
+        </section>
+
+        <!-- BUTTONS -->
+
+        <div style="text-align:center;margin-top:25px;">
+
+            <button class="check-btn" onclick="checkAll()">
+            ✓ Check All Answers
+        </button>
+
+            <button class="reset-btn" onclick="resetAll()">
+            ↻ Reset
+        </button>
+
+        </div>
+
+        <div class="result" id="result">
+            Your Score: Not checked yet
+        </div>
+
+        <!-- PROGRESS PANEL -->
+
+        <div class="progress-panel">
+
+            <h3>🏆 Your Learning Progress</h3>
+
+            <div class="total-score" id="totalScore">
+                0 / 20
+            </div>
+
+            <p style="font-size:12px;color:#766987;">
+                Total points
+            </p>
+
+            <div class="progress-bg">
+                <div class="progress" id="progress"></div>
+            </div>
+
+            <p id="progressText" style="font-size:12px;margin-top:10px;">
+                Complete the exercises to earn points!
+            </p>
+
+        </div>
+
+        <!-- NAVIGATION -->
+
+        <div class="navigation">
+
+            <a href="questions.html">
+                <button class="back-btn">Noraml Questions</button>
+            </a>
+
+            <a href="homepage.html">
+                <button class="home-btn">⌂ Home</button>
+            </a>
+
+            <span style="font-size:11px;color:#91869f;">
+            EXTRA PRACTICE
+        </span>
+
+            <a href="homepage.html">
+                <button class="next-btn">Next →</button>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            KEEP LEARNING • KEEP EXPLORING ✨
+        </div>
+
+    </main>
+
+    <script>
+        /* =========================
+                   MULTIPLE CHOICE
+                ========================= */
+
+        const choices = [
+
+            {
+                q: "1. Which gas do plants absorb?",
+                options: ["Oxygen", "Carbon dioxide", "Nitrogen"],
+                answer: 1
+            },
+
+            {
+                q: "2. What is one cause of water pollution?",
+                options: ["Throwing rubbish into rivers", "Planting trees", "Saving water"],
+                answer: 0
+            },
+
+            {
+                q: "3. Which is a renewable source of energy?",
+                options: ["Coal", "Petrol", "Solar energy"],
+                answer: 2
+            },
+
+            {
+                q: "4. What does Reduce mean?",
+                options: [
+                    "Use fewer resources",
+                    "Buy more plastic",
+                    "Throw away everything"
+                ],
+                answer: 0
+            },
+
+            {
+                q: "5. Which action helps protect wildlife?",
+                options: [
+                    "Destroying forests",
+                    "Protecting natural habitats",
+                    "Hunting endangered animals"
+                ],
+                answer: 1
+            }
+
+        ];
+
+        const choiceContainer =
+            document.getElementById("choiceQuestions");
+
+        choices.forEach((q, i) => {
+
+            let html = `
+    <div class="question">
+        <p>${q.q}</p>
+        <div class="options">
+    `;
+
+            q.options.forEach((option, j) => {
+
+                html += `
+        <label>
+            <input type="radio"
+            name="choice${i}"
+            value="${j}">
+            ${option}
+        </label>
+        `;
+
+            });
+
+            html += `
+        </div>
+        <div class="feedback" id="cf${i}"></div>
+    </div>
+    `;
+
+            choiceContainer.innerHTML += html;
+
+        });
+
+        /* =========================
+           TRUE OR FALSE
+        ========================= */
+
+        const trueFalse = [
+
+            {
+                q: "1. Recycling can help reduce the amount of waste.",
+                answer: true
+            },
+
+            {
+                q: "2. We should leave electrical appliances on when not in use.",
+                answer: false
+            },
+
+            {
+                q: "3. Trees provide habitats for many animals.",
+                answer: true
+            },
+
+            {
+                q: "4. Air pollution can affect human health.",
+                answer: true
+            },
+
+            {
+                q: "5. Plastic rubbish should be thrown into the sea.",
+                answer: false
+            }
+
+        ];
+
+        const tfContainer =
+            document.getElementById("tfQuestions");
+
+        trueFalse.forEach((q, i) => {
+
+            tfContainer.innerHTML += `
+    <div class="question">
+
+        <p>${q.q}</p>
+
+        <div class="options">
+
+            <label>
+                <input type="radio"
+                name="tf${i}"
+                value="true">
+                True
+            </label>
+
+            <label>
+                <input type="radio"
+                name="tf${i}"
+                value="false">
+                False
+            </label>
+
+        </div>
+
+        <div class="feedback" id="tf${i}feedback"></div>
+
+    </div>
+    `;
+
+        });
+
+        /* =========================
+           MATCHING
+        ========================= */
+
+        const matching = [
+
+            {
+                word: "1. Deforestation",
+                options: [
+                    "The process of using something again",
+                    "The cutting down of forests",
+                    "Energy from the sun",
+                    "Harmful substances in the air",
+                    "Protecting natural resources"
+                ],
+                answer: 1
+            },
+
+            {
+                word: "2. Solar energy",
+                options: [
+                    "The process of using something again",
+                    "The cutting down of forests",
+                    "Energy from the sun",
+                    "Harmful substances in the air",
+                    "Protecting natural resources"
+                ],
+                answer: 2
+            },
+
+            {
+                word: "3. Reuse",
+                options: [
+                    "The process of using something again",
+                    "The cutting down of forests",
+                    "Energy from the sun",
+                    "Harmful substances in the air",
+                    "Protecting natural resources"
+                ],
+                answer: 0
+            },
+
+            {
+                word: "4. Air pollution",
+                options: [
+                    "The process of using something again",
+                    "The cutting down of forests",
+                    "Energy from the sun",
+                    "Harmful substances in the air",
+                    "Protecting natural resources"
+                ],
+                answer: 3
+            },
+
+            {
+                word: "5. Conservation",
+                options: [
+                    "The process of using something again",
+                    "The cutting down of forests",
+                    "Energy from the sun",
+                    "Harmful substances in the air",
+                    "Protecting natural resources"
+                ],
+                answer: 4
+            }
+
+        ];
+
+        const matchContainer =
+            document.getElementById("matchingQuestions");
+
+        matching.forEach((q, i) => {
+
+            let html = `
+    <div class="question">
+
+        <p>${q.word}</p>
+
+        <select id="m${i}">
+            <option value="">Choose a meaning</option>
+    `;
+
+            q.options.forEach((option, j) => {
+
+                html += `
+            <option value="${j}">${option}</option>
+        `;
+
+            });
+
+            html += `
+        </select>
+
+        <div class="feedback" id="mf${i}"></div>
+
+    </div>
+    `;
+
+            matchContainer.innerHTML += html;
+
+        });
+
+        /* =========================
+           FEEDBACK FUNCTION
+        ========================= */
+
+        function mark(element, feedback, correct, message) {
+
+            element.classList.remove("correct", "incorrect");
+            feedback.className = "feedback";
+
+            if (correct) {
+
+                element.classList.add("correct");
+                feedback.textContent = "✓ Correct!";
+                feedback.classList.add("good");
+
+            } else {
+
+                element.classList.add("incorrect");
+                feedback.textContent = message;
+                feedback.classList.add("bad");
+
+            }
+
+        }
+
+        /* =========================
+           CHECK ALL ANSWERS
+        ========================= */
+
+        function checkAll() {
+
+            let score = 0;
+
+            /* FILL IN THE BLANKS */
+
+            const blankAnswers = [
+                "carbon dioxide",
+                "paper",
+                "recycle",
+                "deforestation",
+                "dustbin"
+            ];
+
+            blankAnswers.forEach((answer, i) => {
+
+                const input =
+                    document.getElementById("b" + (i + 1));
+
+                const feedback =
+                    document.getElementById("fb" + (i + 1));
+
+                const correct =
+                    input.value.toLowerCase() === answer;
+
+                mark(
+                    input,
+                    feedback,
+                    correct,
+                    input.value === "" ?
+                    "Please choose an answer." :
+                    "✗ Correct answer: " + answer
+                );
+
+                if (correct) score++;
+
+            });
+
+            /* MULTIPLE CHOICE */
+
+            choices.forEach((q, i) => {
+
+                const selected =
+                    document.querySelector(
+                        `input[name="choice${i}"]:checked`
+                    );
+
+                const feedback =
+                    document.getElementById("cf" + i);
+
+                const correct =
+                    selected && Number(selected.value) === q.answer;
+
+                feedback.className = "feedback";
+
+                if (correct) {
+
+                    score++;
+
+                    feedback.textContent = "✓ Correct!";
+                    feedback.classList.add("good");
+
+                } else {
+
+                    feedback.textContent = selected ?
+                        "✗ Correct answer: " + q.options[q.answer] :
+                        "Please choose an answer.";
+
+                    feedback.classList.add("bad");
+
+                }
+
+            });
+
+            /* TRUE OR FALSE */
+
+            trueFalse.forEach((q, i) => {
+
+                const selected =
+                    document.querySelector(
+                        `input[name="tf${i}"]:checked`
+                    );
+
+                const feedback =
+                    document.getElementById("tf" + i + "feedback");
+
+                const correct =
+                    selected &&
+                    (selected.value === "true") === q.answer;
+
+                feedback.className = "feedback";
+
+                if (correct) {
+
+                    score++;
+
+                    feedback.textContent = "✓ Correct!";
+                    feedback.classList.add("good");
+
+                } else {
+
+                    feedback.textContent = selected ?
+                        "✗ Correct answer: " +
+                        (q.answer ? "True" : "False") :
+                        "Please choose an answer.";
+
+                    feedback.classList.add("bad");
+
+                }
+
+            });
+
+            /* MATCHING */
+
+            matching.forEach((q, i) => {
+
+                const input =
+                    document.getElementById("m" + i);
+
+                const feedback =
+                    document.getElementById("mf" + i);
+
+                const correct =
+                    input.value !== "" &&
+                    Number(input.value) === q.answer;
+
+                mark(
+                    input,
+                    feedback,
+                    correct,
+                    input.value === "" ?
+                    "Please choose an answer." :
+                    "✗ Correct answer: " + q.options[q.answer]
+                );
+
+                if (correct) score++;
+
+            });
+
+            /* FINAL SCORE */
+
+            const totalScore =
+                document.getElementById("totalScore");
+
+            const progress =
+                document.getElementById("progress");
+
+            const result =
+                document.getElementById("result");
+
+            totalScore.textContent = score + " / 20";
+
+            progress.style.width =
+                (score / 20 * 100) + "%";
+
+            result.textContent =
+                "Your Final Score: " + score + " / 20";
+
+            result.classList.remove("pop");
+
+            void result.offsetWidth;
+
+            result.classList.add("pop");
+
+            /* PROGRESS MESSAGE */
+
+            let message = "";
+
+            if (score === 20) {
+                message = "🏆 Perfect! Excellent work!";
+            } else if (score >= 15) {
+                message = "🌟 Amazing! You know a lot about the environment!";
+            } else if (score >= 10) {
+                message = "👏 Good effort! Keep practising!";
+            } else {
+                message = "📚 Keep learning and try again!";
+            }
+
+            document.getElementById("progressText").textContent =
+                message;
+
+        }
+
+        /* =========================
+           RESET QUIZ
+        ========================= */
+
+        function resetAll() {
+
+            document.querySelectorAll("input").forEach(input => {
+
+                if (input.type === "radio") {
+                    input.checked = false;
+                }
+
+                input.classList.remove("correct", "incorrect");
+
+            });
+
+            document.querySelectorAll("select").forEach(select => {
+
+                select.selectedIndex = 0;
+
+                select.classList.remove("correct", "incorrect");
+
+            });
+
+            document.querySelectorAll(".feedback").forEach(feedback => {
+
+                feedback.textContent = "";
+                feedback.className = "feedback";
+
+            });
+
+            document.getElementById("totalScore").textContent =
+                "0 / 20";
+
+            document.getElementById("progress").style.width =
+                "0%";
+
+            document.getElementById("progressText").textContent =
+                "Complete the exercises to earn points!";
+
+            document.getElementById("result").textContent =
+                "Your Score: Not checked yet";
+
+            document.getElementById("result").classList.remove("pop");
+
+        }
+    </script>
+
+</body>
+
+</html>
